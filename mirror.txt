@@ -58,8 +58,13 @@ dr34m/tao-sync:v0.5.5|dh-tao-sync:v0.5.5
 dr34m/tao-sync:v0.5.6|dh-tao-sync:v0.5.6
 
 # mysql
+mysql:5.6.51|dh-mysql:5.6.51
+mysql:5.7.44|dh-mysql:5.7.44
+mysql:8.0.46|dh-mysql:8.0.46
 mysql:8.4.13|dh-mysql:8.4.13
 # redis
+redis:6.2.24|dh-redis:6.2.24
+redis:7.4.12|dh-redis:7.4.12
 redis:8.12.2|dh-redis:8.12.2
 # phpmyadmin
 phpmyadmin:5.2.3|dh-phpmyadmin:5.2.3
