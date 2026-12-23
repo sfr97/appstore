@@ -10,9 +10,6 @@ logvar/danmu-api:1.22.3|dh-danmu-api:1.22.3
 logvar/danmu-api:1.22.4|dh-danmu-api:1.22.4
 logvar/danmu-api:1.22.5|dh-danmu-api:1.22.5
 
-# deepseek-harness
-1panel/deepseek-harness:0.3.0-rc.4|dh-deepseek-harness:0.3.0-rc.4
-
 # docker-proxy
 dqzboy/hubcmd-ui:v5.1.9|dh-hubcmd-ui:v5.1.9
 dqzboy/registry:v5.1.9|dh-registry:v5.1.9
@@ -31,9 +28,6 @@ wjqserver/ghproxy:4.3.2|dh-ghproxy:4.3.2
 wjqserver/ghproxy:4.3.3|dh-ghproxy:4.3.3
 wjqserver/ghproxy:4.3.4|dh-ghproxy:4.3.4
 
-# hermes-agent
-1panel/hermes-agent:1.0.8|dh-hermes-agent:1.0.8
-
 # litepan
 ponphil/litepan:v1.0.0|dh-litepan:v1.0.0
 ponphil/litepan:beta|dh-litepan:beta
@@ -47,12 +41,6 @@ jason5ng32/myip:v8.4.0|dh-myip:v8.4.0
 onexru/oneimg-oneimg:4.0.3|dh-oneimg-oneimg:4.0.3
 onexru/oneimg-oneimg:4.0.4|dh-oneimg-oneimg:4.0.4
 onexru/oneimg-oneimg:4.0.5|dh-oneimg-oneimg:4.0.5
-
-# openclaw
-1panel/openclaw:2026.12.17|dh-openclaw:2026.12.17
-
-# openresty
-1panel/openresty:1.31.9.1-2-1-noble|dh-openresty:1.31.9.1-2-1-noble
 
 # pixhelf
 eureka6688/pixhelf:0.3.6|dh-pixhelf:0.3.6
@@ -95,9 +83,5 @@ xhofe/alist:v3.70.0|dh-alist:v3.70.0
 ghcr.io/umami-software/umami:3.5.1|dh-umami:3.5.1
 # bitwarden（vaultwarden）
 vaultwarden/server:1.38.0-alpine|dh-vaultwarden:1.38.0-alpine
-# hermes-agent
-# deepseek-harness
-# openclaw
-# openresty
 # qwenpaw
 agentscope/qwenpaw:v2.3.1|dh-qwenpaw:v2.3.1

@@ -30,13 +30,5 @@ xhofe/alist:v3.70.0|dh-alist:v3.70.0
 ghcr.io/umami-software/umami:3.5.1|dh-umami:3.5.1
 # bitwarden（vaultwarden）
 vaultwarden/server:1.38.0-alpine|dh-vaultwarden:1.38.0-alpine
-# hermes-agent
-1panel/hermes-agent:1.0.8|dh-hermes-agent:1.0.8
-# deepseek-harness
-1panel/deepseek-harness:0.3.0-rc.4|dh-deepseek-harness:0.3.0-rc.4
-# openclaw
-1panel/openclaw:2026.12.17|dh-openclaw:2026.12.17
-# openresty
-1panel/openresty:1.31.9.1-2-1-noble|dh-openresty:1.31.9.1-2-1-noble
 # qwenpaw
 agentscope/qwenpaw:v2.3.1|dh-qwenpaw:v2.3.1
