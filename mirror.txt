@@ -67,7 +67,7 @@ onexru/oneimg-oneimg:4.0.4|dh-oneimg-oneimg:4.0.4
 onexru/oneimg-oneimg:4.0.5|dh-oneimg-oneimg:4.0.5
 
 # openlist
-${OPENLIST_IMAGE}|dh-openlist:v4.2.10
+openlistteam/openlist:latest|dh-openlist:latest
 
 # phpmyadmin
 phpmyadmin:5.2.3|dh-phpmyadmin:5.2.3
@@ -217,7 +217,7 @@ onexru/oneimg-oneimg:v4.0.0|dh-oneimg-oneimg:v4.0.0
 onexru/oneimg-oneimg:4.0|dh-oneimg-oneimg:4.0
 
 # openlist
-openlistteam/openlist:latest|dh-openlist:latest
+openlistteam/openlist:v4.2.10|dh-openlist:v4.2.10
 openlistteam/openlist:v4.2.9|dh-openlist:v4.2.9
 openlistteam/openlist:v4.2.8|dh-openlist:v4.2.8
 openlistteam/openlist:v4.2.7|dh-openlist:v4.2.7

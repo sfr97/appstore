@@ -1,10 +1,10 @@
 services:
   openlist:
-    image: ghcr.nju.edu.cn/sfr97/dh-openlist:v4.2.10
+    image: ghcr.nju.edu.cn/sfr97/dh-openlist:latest
     # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
     # Swap the line above for the line below if the mirror is unreachable.
-    # image: ghcr.io/sfr97/dh-openlist:v4.2.10
-    # Upstream image: ${OPENLIST_IMAGE}
+    # image: ghcr.io/sfr97/dh-openlist:latest
+    # Upstream image: openlistteam/openlist:latest
     extends:
       file: ./scripts/ports.yml
       service: ${OPENLIST_PORT_MODE:-none}
