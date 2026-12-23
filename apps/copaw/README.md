@@ -1,0 +1,19 @@
+## 产品介绍
+
+**QwenPaw** 是阿里开源的 AI 个人助理；安装极简、本地与云上均可部署；支持多端接入、能力轻松扩展。
+
+**扫码加入交流群**
+
+<img alt="扫码加入交流群" src="https://resource.fit2cloud.com/1panel/copaw/img/wechat.png" width="150" height="150">
+
+## 核心能力
+
+* **全域触达** — 钉钉、飞书、QQ、Discord、iMessage 等频道，一个 CoPaw 按需连接。
+* **由你掌控** — 记忆与个性化由你掌控，本地或云端均可；定时与协作发往指定频道。
+* **Skills 扩展** — 内置定时任务，自定义技能目录，CoPaw 自动加载，无绑定。
+
+## 镜像来源
+
+`docker-compose.yml` 与 1Panel 官方应用商店（[1Panel-dev/appstore](https://github.com/1Panel-dev/appstore)）一致，
+只把 image 换成本仓库转存的 `ghcr.io/sfr97/dh-qwenpaw`，国内走南京大学代理 `ghcr.nju.edu.cn` 拉取。
+原镜像在 CNB 制品库（`docker.cnb.cool`）是私有的，1Panel 匿名拉取会 401 失败，这里改走 public 的 ghcr。

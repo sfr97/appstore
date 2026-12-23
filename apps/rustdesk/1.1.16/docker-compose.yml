@@ -1,0 +1,28 @@
+services:
+  rustdesk-server:
+    image: ghcr.nju.edu.cn/sfr97/dh-rustdesk-server-s6:1.1.16
+    # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
+    # Swap the line above for the line below if the mirror is unreachable.
+    # image: ghcr.io/sfr97/dh-rustdesk-server-s6:1.1.16
+    # Upstream image: rustdesk/rustdesk-server-s6:1.1.16
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - "${PANEL_APP_PORT_NAT}:21115"
+      - "${PANEL_APP_PORT_HBBS}:21116"
+      - "${PANEL_APP_PORT_HBBS}:21116/udp"
+      - "${PANEL_APP_PORT_HBBR}:21117"
+      - "${PANEL_APP_PORT_WEB_CLIENT_1}:21118"
+      - "${PANEL_APP_PORT_WEB_CLIENT_2}:21119"
+    volumes:
+      - "./data/hbbs:/data"
+    environment:
+      - "RELAY=${HOST_ADDRESS}:${PANEL_APP_PORT_HBBR}"
+      - "ENCRYPTED_ONLY=1"
+    labels:  
+      createdBy: "Apps"
+networks:  
+  1panel-network:  
+    external: true

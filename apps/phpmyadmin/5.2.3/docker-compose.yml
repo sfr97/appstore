@@ -1,0 +1,23 @@
+services:
+  phpmyadmin:
+    image: ghcr.nju.edu.cn/sfr97/dh-phpmyadmin:5.2.3
+    # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
+    # Swap the line above for the line below if the mirror is unreachable.
+    # image: ghcr.io/sfr97/dh-phpmyadmin:5.2.3
+    # Upstream image: phpmyadmin:5.2.3
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    ports:
+      - ${PANEL_APP_PORT_HTTP}:80
+    environment:
+      - PMA_ARBITRARY=1
+    networks:
+      - 1panel-network
+    volumes:
+      - ./conf.d/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini
+      - ./conf.inc/config.user.inc.php:/etc/phpmyadmin/config.user.inc.php
+    labels:
+      createdBy: "Apps"
+networks:
+  1panel-network:
+    external: true

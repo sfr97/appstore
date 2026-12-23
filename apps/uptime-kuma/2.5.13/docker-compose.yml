@@ -1,0 +1,20 @@
+services:
+  uptime-kuma:
+    image: ghcr.nju.edu.cn/sfr97/dh-uptime-kuma:2.5.13
+    # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
+    # Swap the line above for the line below if the mirror is unreachable.
+    # image: ghcr.io/sfr97/dh-uptime-kuma:2.5.13
+    # Upstream image: louislam/uptime-kuma:2.5.13
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    volumes:
+      - ./data:/app/data
+    ports:
+      - ${PANEL_APP_PORT_HTTP}:3001
+    labels:
+      createdBy: "Apps"
+networks:
+  1panel-network:
+    external: true
