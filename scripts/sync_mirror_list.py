@@ -74,15 +74,29 @@ def collect(apps_dir: pathlib.Path) -> list[tuple[str, list[tuple[str, str]]]]:
 
 
 def render(groups, extra_body: str = "") -> str:
+    """按目标镜像去重：apps/ 自动扫描的行优先，extra-mirrors.txt 只补缺失的。"""
+    seen: set[str] = set()
     out = [HEADER]
     for app, rows in groups:
-        out.append(f"\n# {app}")
+        block = [f"\n# {app}"]
         for src, dst in rows:
-            out.append(f"{src}|{dst}")
-    text = "\n".join(out).rstrip() + "\n"
+            if dst in seen:
+                continue
+            seen.add(dst)
+            block.append(f"{src}|{dst}")
+        if len(block) > 1:
+            out.extend(block)
     if extra_body.strip():
-        text += "\n" + extra_body.strip() + "\n"
-    return text
+        out.append("")
+        for line in extra_body.strip().splitlines():
+            s = line.strip()
+            if "|" in s and not s.startswith("#"):
+                _, dst = s.split("|", 1)
+                if dst.strip() in seen:
+                    continue
+                seen.add(dst.strip())
+            out.append(line)
+    return "\n".join(out).rstrip() + "\n"
 
 
 def read_extra(path: pathlib.Path) -> str:

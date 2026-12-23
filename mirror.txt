@@ -1,0 +1,103 @@
+# 1Panel appstore 用到的 Docker Hub 镜像 → 转存到 ghcr.io/sfr97
+# 本文件由 appstore 流水线的 scripts/sync_mirror_list.py 自动生成，不要手改
+# 要增删镜像，改 apps/<应用>/<版本>/docker-compose.yml 里的 image 与 Upstream 注释
+# 格式：源镜像（裸 Docker Hub 名，不带域名） | 目标镜像（ghcr.io/sfr97/ 之后的部分）
+# 源为 Docker Hub 官方名，Actions 上先直连 docker.io，失败自动回退 docker.m.daocloud.io
+
+
+# danmu-api
+logvar/danmu-api:1.22.3|dh-danmu-api:1.22.3
+logvar/danmu-api:1.22.4|dh-danmu-api:1.22.4
+logvar/danmu-api:1.22.5|dh-danmu-api:1.22.5
+
+# deepseek-harness
+1panel/deepseek-harness:0.3.0-rc.4|dh-deepseek-harness:0.3.0-rc.4
+
+# docker-proxy
+dqzboy/hubcmd-ui:v5.1.9|dh-hubcmd-ui:v5.1.9
+dqzboy/registry:v5.1.9|dh-registry:v5.1.9
+
+# dozzle
+amir20/dozzle:v11.6.3|dh-dozzle:v11.6.3
+amir20/dozzle:v11.6.5|dh-dozzle:v11.6.5
+amir20/dozzle:v11.6.6|dh-dozzle:v11.6.6
+
+# fastnet
+linkease/fastnet:0.8.10|dh-fastnet:0.8.10
+linkease/fastnet:latest|dh-fastnet:latest
+
+# ghproxy
+wjqserver/ghproxy:4.3.2|dh-ghproxy:4.3.2
+wjqserver/ghproxy:4.3.3|dh-ghproxy:4.3.3
+wjqserver/ghproxy:4.3.4|dh-ghproxy:4.3.4
+
+# hermes-agent
+1panel/hermes-agent:1.0.8|dh-hermes-agent:1.0.8
+
+# litepan
+ponphil/litepan:v1.0.0|dh-litepan:v1.0.0
+ponphil/litepan:beta|dh-litepan:beta
+
+# myip
+jason5ng32/myip:v8.2.0|dh-myip:v8.2.0
+jason5ng32/myip:v8.3.0|dh-myip:v8.3.0
+jason5ng32/myip:v8.4.0|dh-myip:v8.4.0
+
+# oneimg
+onexru/oneimg-oneimg:4.0.3|dh-oneimg-oneimg:4.0.3
+onexru/oneimg-oneimg:4.0.4|dh-oneimg-oneimg:4.0.4
+onexru/oneimg-oneimg:4.0.5|dh-oneimg-oneimg:4.0.5
+
+# openclaw
+1panel/openclaw:2026.12.17|dh-openclaw:2026.12.17
+
+# openresty
+1panel/openresty:1.31.9.1-2-1-noble|dh-openresty:1.31.9.1-2-1-noble
+
+# pixhelf
+eureka6688/pixhelf:0.3.6|dh-pixhelf:0.3.6
+eureka6688/pixhelf:0.4.0|dh-pixhelf:0.4.0
+eureka6688/pixhelf:0.4.1|dh-pixhelf:0.4.1
+
+# radar
+zichuanlan/freebie-radar:v1.1.15|dh-freebie-radar:v1.1.15
+zichuanlan/freebie-radar:v1.11.0|dh-freebie-radar:v1.11.0
+zichuanlan/freebie-radar:v1.15.0|dh-freebie-radar:v1.15.0
+
+# taosync
+dr34m/tao-sync:v0.5.4|dh-tao-sync:v0.5.4
+dr34m/tao-sync:v0.5.5|dh-tao-sync:v0.5.5
+dr34m/tao-sync:v0.5.6|dh-tao-sync:v0.5.6
+
+# mysql
+mysql:8.4.13|dh-mysql:8.4.13
+# redis
+redis:8.12.2|dh-redis:8.12.2
+# phpmyadmin
+phpmyadmin:5.2.3|dh-phpmyadmin:5.2.3
+# memcached
+memcached:1.6.22-alpine3.18|dh-memcached:1.6.22-alpine3.18
+# uptime-kuma
+louislam/uptime-kuma:2.5.13|dh-uptime-kuma:2.5.13
+# qinglong
+whyour/qinglong:2.25.0-debian|dh-qinglong:2.25.0-debian
+# beszel
+henrygd/beszel:0.21.2|dh-beszel:0.21.2
+# komari
+ghcr.io/komari-monitor/komari:1.7.0|dh-komari:1.7.0
+# rustdesk
+rustdesk/rustdesk-server-s6:1.1.16|dh-rustdesk-server-s6:1.1.16
+# openlist
+openlistteam/openlist:latest|dh-openlist:latest
+# alist
+xhofe/alist:v3.70.0|dh-alist:v3.70.0
+# umami
+ghcr.io/umami-software/umami:3.5.1|dh-umami:3.5.1
+# bitwarden（vaultwarden）
+vaultwarden/server:1.38.0-alpine|dh-vaultwarden:1.38.0-alpine
+# hermes-agent
+# deepseek-harness
+# openclaw
+# openresty
+# qwenpaw
+agentscope/qwenpaw:v2.3.1|dh-qwenpaw:v2.3.1
