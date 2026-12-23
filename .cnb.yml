@@ -28,6 +28,18 @@ main:
               echo "candidates=$COUNT"
               if [ "$COUNT" = "0" ]; then echo "无新版本，正常结束"; exit 78; fi
 
+        # 硬门禁：应用只「声明」镜像地址，不保证镜像真的转存好了。
+        # 镜像没就绪就把 compose 指到新 tag，用户装上会拉取失败。
+        - name: 校验目标镜像是否已可拉取
+          image: python:3.12-slim
+          script:
+            - apt-get update -qq && apt-get install -y -qq --no-install-recommends git ca-certificates >/dev/null 2>&1
+            - python3 scripts/validate_mirrors.py --apps apps --candidates candidates.json --out candidates.json
+            - |
+              READY=$(python3 -c "import json;print(len(json.load(open('candidates.json'))))")
+              echo "mirror-ready=$READY"
+              if [ "$READY" = "0" ]; then echo "镜像尚未转存完成，本轮不更新应用"; exit 78; fi
+
         - name: 生成新版本目录并清理旧版（每应用保留3个）
           image: python:3.12-slim
           script:
@@ -86,8 +98,61 @@ main:
             - apt-get update -qq && apt-get install -y -qq --no-install-recommends git >/dev/null 2>&1
             - python3 scripts/sync_mirror_list.py --apps apps --repo github.com/sfr97/docker-mirror
 
-  # 每周一 05:30（系统时区 Asia/Shanghai）自动同步一次
-  "crontab: 30 5 * * 1":
+  # 每周一 00:10（Asia/Shanghai）：只把「下一版本要用的镜像行」预写进清单并推给
+  # sfr97/docker-mirror，让镜像先转存；不动 apps，应用更新留给 01:10 那一轮。
+  # 这样 01:10 的门禁才能看到镜像已就绪，避免应用指向还不存在的镜像。
+  "crontab: 10 0 * * 1":
+    - imports:
+        - https://cnb.cool/sfr97/key/-/blob/main/mirror.yml
+      name: prefetch-mirrors
+      stages:
+        - name: 检查上游新版本
+          image: python:3.12-slim
+          script:
+            - apt-get update -qq && apt-get install -y -qq --no-install-recommends git >/dev/null 2>&1
+            - python3 scripts/check_updates.py --apps apps --out updates.json --exclude cloudreve-new
+
+        - name: 筛选更新候选
+          image: python:3.12-slim
+          script:
+            - apt-get update -qq && apt-get install -y -qq --no-install-recommends git >/dev/null 2>&1
+            - python3 scripts/collect_candidates.py --updates updates.json --out candidates.json
+            - |
+              C=$(python3 -c "import json;print(len(json.load(open('candidates.json'))))")
+              echo "candidates=$C"
+              if [ "$C" = "0" ]; then echo "无新版本，正常结束"; exit 78; fi
+
+        - name: 预取镜像行并重生成清单
+          image: python:3.12-slim
+          script:
+            - apt-get update -qq && apt-get install -y -qq --no-install-recommends git >/dev/null 2>&1
+            - python3 scripts/prefetch_mirrors.py --apps apps --candidates candidates.json --extra extra-mirrors.txt
+            - python3 scripts/sync_mirror_list.py --apps apps
+
+        - name: 提交清单变更
+          image: python:3.12-slim
+          script:
+            - apt-get update -qq && apt-get install -y -qq --no-install-recommends git >/dev/null 2>&1
+            - |
+              set -e
+              git config user.name "cnb-bot"
+              git config user.email "cnb-bot@cnb.cool"
+              git add extra-mirrors.txt mirror.txt
+              if git diff --cached --quiet; then echo "无变更，跳过提交"; exit 0; fi
+              git commit -m "chore: 预取下一版本镜像行（镜像转存完成后再上架应用）"
+              URL=$(git remote get-url origin | sed 's#https://#https://x-access-token:'"${CNB_TOKEN}"'@#')
+              git remote set-url origin "$URL"
+              git pull --rebase origin main || true
+              git push origin HEAD:main
+
+        - name: 推送清单到 docker-mirror
+          image: python:3.12-slim
+          script:
+            - apt-get update -qq && apt-get install -y -qq --no-install-recommends git >/dev/null 2>&1
+            - python3 scripts/sync_mirror_list.py --apps apps --repo github.com/sfr97/docker-mirror
+
+  # 每周一 01:10（Asia/Shanghai）：镜像已就绪，正式更新应用版本目录并同步三平台
+  "crontab: 10 1 * * 1":
     - imports:
         - https://cnb.cool/sfr97/key/-/blob/main/mirror.yml
       name: weekly-appstore-sync

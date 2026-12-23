@@ -211,6 +211,26 @@ def series_alias(tag: str, all_tags: list[str], current_tag: str) -> bool:
     return bool(cm and major != cm.group(1))
 
 
+def suffix_family(tag: str) -> str:
+    """版本号后面的变体后缀，只取第一段去掉数字版本。
+
+    '1.38.0-alpine'      -> 'alpine'
+    '1.6.22-alpine3.18'  -> 'alpine'
+    '1.4.5-i386'         -> 'i386'
+    '1.1.16'             -> ''
+
+    上游同一发布常常同时挂 `1.38.0` 和 `1.38.0-alpine`、`1.4.5` 和 `1.4.5-i386`。
+    不区分后缀会把「同版本的另一个变体」或「错误架构」当成新版本，所以升级必须留在
+    同一个后缀族里（alpine3.18 -> alpine3.19 视为同族）。
+    """
+    m = re.fullmatch(r"v?(\d+(?:\.\d+)*)((?:-[\w.]+)+)", tag)
+    if not m:
+        return ""
+    first = m.group(2).split("-")[1] if len(m.group(2).split("-")) > 1 else ""
+    # alpine3.18 -> alpine（去掉点分版本），但 i386 / arm64 这类架构词原样保留
+    return re.sub(r"\d+(?:\.\d+)+$", "", first).lower()
+
+
 def pick_candidate(tags: list[str], current_tag: str, existing: list[str]) -> str | None:
     """Highest tagged release strictly newer than current and not already present."""
     have = {v.lstrip("v") for v in existing}
@@ -229,6 +249,13 @@ def pick_candidate(tags: list[str], current_tag: str, existing: list[str]) -> st
     if cur_shape:
         candidates = [t for t in candidates
                       if len(re.fullmatch(r"v?(\d+(?:\.\d+)*)(?:-\w.*)?", t).group(1).split(".")) == cur_shape]
+    if not candidates:
+        return None
+
+    # 升级必须留在同一后缀族：-alpine 的应用不能被无后缀的 1.38.0 顶掉，
+    # 无后缀的应用也不能跳到 -i386 / -ffmpeg 这类变体。
+    cur_family = suffix_family(current_tag)
+    candidates = [t for t in candidates if suffix_family(t) == cur_family]
     if not candidates:
         return None
 
