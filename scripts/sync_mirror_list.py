@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """从 apps/*/*/docker-compose.yml 生成 docker-mirror 仓的 mirror.txt。
 
-规则与仓库现状一致：只有被搬到 ghcr.io/sfr1103/dh-* 的镜像才需要转存，本来就
+规则与仓库现状一致：只有被搬到 ghcr.io/sfr97/dh-* 的镜像才需要转存，本来就
 在 ghcr.io 的应用不在清单里。主 image 行默认走南大镜像，ghcr.io 作为备选注释：
 
-    image: ghcr.nju.edu.cn/sfr1103/dh-pixhelf:0.4.1
+    image: ghcr.nju.edu.cn/sfr97/dh-pixhelf:0.4.1
     # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
     # Swap the line above for the line below if the mirror is unreachable.
-    # image: ghcr.io/sfr1103/dh-pixhelf:0.4.1
+    # image: ghcr.io/sfr97/dh-pixhelf:0.4.1
     # Upstream image: eureka6688/pixhelf:0.4.1
 
 提供 --repo 时直接把结果推回 docker-mirror 仓（需要 GITHUB_TOKEN）；
@@ -24,14 +24,14 @@ import subprocess
 import sys
 import tempfile
 
-HEADER = """# 1Panel appstore 用到的 Docker Hub 镜像 → 转存到 ghcr.io/sfr1103
+HEADER = """# 1Panel appstore 用到的 Docker Hub 镜像 → 转存到 ghcr.io/sfr97
 # 本文件由 appstore 流水线的 scripts/sync_mirror_list.py 自动生成，不要手改
 # 要增删镜像，改 apps/<应用>/<版本>/docker-compose.yml 里的 image 与 Upstream 注释
-# 格式：源镜像（裸 Docker Hub 名，不带域名） | 目标镜像（ghcr.io/sfr1103/ 之后的部分）
+# 格式：源镜像（裸 Docker Hub 名，不带域名） | 目标镜像（ghcr.io/sfr97/ 之后的部分）
 # 源为 Docker Hub 官方名，Actions 上先直连 docker.io，失败自动回退 docker.m.daocloud.io
 """
 
-IMAGE_RE = re.compile(r"^\s*image:\s*(?:ghcr\.io|ghcr\.nju\.edu\.cn)/sfr1103/(dh-[a-z0-9-]+):(\S+)\s*$")
+IMAGE_RE = re.compile(r"^\s*image:\s*(?:ghcr\.io|ghcr\.nju\.edu\.cn)/sfr97/(dh-[a-z0-9-]+):(\S+)\s*$")
 UPSTREAM_RE = re.compile(r"^\s*#\s*Upstream image:\s*(\S+)\s*$")
 # 目录名排序会把 1.10.0 排到 1.9.0 前面，这里按版本段做自然排序
 VER_RE = re.compile(r"\d+")
@@ -114,7 +114,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apps", default="apps")
     ap.add_argument("--out", default="mirror.txt")
-    ap.add_argument("--repo", default="", help="如 github.com/sfr1103/docker-mirror")
+    ap.add_argument("--repo", default="", help="如 github.com/sfr97/docker-mirror")
     ap.add_argument("--token-env", default="GITHUB_TOKEN")
     ap.add_argument("--message", default="chore: 按 appstore 现状刷新镜像清单")
     args = ap.parse_args()

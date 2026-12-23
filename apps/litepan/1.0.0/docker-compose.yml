@@ -1,9 +1,9 @@
 services:
   litepan:
-    image: ghcr.nju.edu.cn/sfr1103/dh-litepan:v1.0.0
+    image: ghcr.nju.edu.cn/sfr97/dh-litepan:v1.0.0
     # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
     # Swap the line above for the line below if the mirror is unreachable.
-    # image: ghcr.io/sfr1103/dh-litepan:v1.0.0
+    # image: ghcr.io/sfr97/dh-litepan:v1.0.0
     # Upstream image: ponphil/litepan:v1.0.0
     container_name: ${CONTAINER_NAME}
     restart: always

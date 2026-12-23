@@ -3,7 +3,7 @@
 **Freebie Radar** is a self-hosted aggregator for freebies, deals and related news. It collects from 100+ sources on a schedule, runs an AI second pass to filter out fake offers, separates entries by how they are obtained (giveaway, trial, promotion), and can push to Telegram.
 
 - Upstream: https://github.com/ZiChuanLan/freebie-radar
-- Image: `ghcr.io/sfr1103/dh-freebie-radar` (use `ghcr.nju.edu.cn/sfr1103/dh-freebie-radar` in mainland China; upstream `zichuanlan/freebie-radar`, tags: `latest` / `v1.15.0` / git short SHA)
+- Image: `ghcr.io/sfr97/dh-freebie-radar` (use `ghcr.nju.edu.cn/sfr97/dh-freebie-radar` in mainland China; upstream `zichuanlan/freebie-radar`, tags: `latest` / `v1.15.0` / git short SHA)
 - License: MIT
 - Default port: 8788
 

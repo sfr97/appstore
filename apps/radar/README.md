@@ -3,7 +3,7 @@
 **Freebie Radar** 是一个自托管的「白嫖 / 福利 / 资讯」聚合雷达。它定时采集 100+ 个来源，用 AI 做二审把假福利筛掉，再按获取方式（抽奖、试用、推广）分级隔离，并可通过 Telegram 即时推送。
 
 - 上游项目：https://github.com/ZiChuanLan/freebie-radar
-- 镜像：`ghcr.io/sfr1103/dh-freebie-radar`（国内可换 `ghcr.nju.edu.cn/sfr1103/dh-freebie-radar`；上游 `zichuanlan/freebie-radar`，tag 为 `latest` / `v1.15.0` / git 短 SHA）
+- 镜像：`ghcr.io/sfr97/dh-freebie-radar`（国内可换 `ghcr.nju.edu.cn/sfr97/dh-freebie-radar`；上游 `zichuanlan/freebie-radar`，tag 为 `latest` / `v1.15.0` / git 短 SHA）
 - 授权：MIT
 - 默认端口：8788
 

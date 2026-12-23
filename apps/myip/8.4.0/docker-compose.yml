@@ -5,10 +5,10 @@ services:
     container_name: ${CONTAINER_NAME}
     # Tags on Docker Hub carry a "v" prefix (e.g. v8.2.0); a bare "8.2.0"
     # does not exist and fails to resolve.
-    image: ghcr.nju.edu.cn/sfr1103/dh-myip:v8.4.0
+    image: ghcr.nju.edu.cn/sfr97/dh-myip:v8.4.0
     # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
     # Swap the line above for the line below if the mirror is unreachable.
-    # image: ghcr.io/sfr1103/dh-myip:v8.4.0
+    # image: ghcr.io/sfr97/dh-myip:v8.4.0
     # Upstream image: jason5ng32/myip:v8.4.0
     # The image runs `npm start`, which boots frontend-server.js on 18966 and
     # backend-server.js on 11966 in the same container. Only 18966 is exposed

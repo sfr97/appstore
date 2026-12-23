@@ -60,7 +60,7 @@ This package sets `DOZZLE_NO_ANALYTICS=true` — otherwise Dozzle sends anonymou
 
 ## Version
 
-Mirrored as `ghcr.io/sfr1103/dh-dozzle` (use `ghcr.nju.edu.cn/sfr1103/dh-dozzle` in mainland China; same digest as upstream `amir20/dozzle`). Multi-arch: amd64 / arm64 / arm/v6 / arm/v7.
+Mirrored as `ghcr.io/sfr97/dh-dozzle` (use `ghcr.nju.edu.cn/sfr97/dh-dozzle` in mainland China; same digest as upstream `amir20/dozzle`). Multi-arch: amd64 / arm64 / arm/v6 / arm/v7.
 
 > Note: Dozzle's README example shows an older version number; the actual latest is v11.5.0, which this package uses.
 

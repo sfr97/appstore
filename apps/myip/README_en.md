@@ -4,7 +4,7 @@
 
 - Upstream: https://github.com/jason5ng32/MyIP
 - Docs: https://docs.ipcheck.ing
-- Image: `ghcr.io/sfr1103/dh-myip` (use `ghcr.nju.edu.cn/sfr1103/dh-myip` in mainland China; upstream `jason5ng32/myip`, tags carry a `v` prefix, e.g. `v8.2.0`)
+- Image: `ghcr.io/sfr97/dh-myip` (use `ghcr.nju.edu.cn/sfr97/dh-myip` in mainland China; upstream `jason5ng32/myip`, tags carry a `v` prefix, e.g. `v8.2.0`)
 - Online demo: https://ipcheck.ing
 - Default port: 18966
 

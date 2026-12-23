@@ -72,12 +72,12 @@ main:
               git remote remove github 2>/dev/null || true
               git remote add gitee https://fr97:${GITEE_TOKEN}@gitee.com/fr97/appstore.git
               git remote add gitcode https://fr97:${GITCODE_TOKEN}@gitcode.com/fr97/appstore.git
-              git remote add github https://sfr1103:${GITHUB_TOKEN}@github.com/sfr1103/appstore.git
+              git remote add github https://sfr97:${GITHUB_TOKEN}@github.com/sfr97/appstore.git
               git push gitee HEAD:main
               git push gitcode HEAD:main
               git push --force github HEAD:main
 
-        # 镜像清单联动：apps 里出现新的 ghcr.io/sfr1103/dh-* tag 时，把它写进
+        # 镜像清单联动：apps 里出现新的 ghcr.io/sfr97/dh-* tag 时，把它写进
         # sfr97/docker-mirror 的 mirror.txt，那边的 Actions 会立刻把镜像转存过去。
         # 没有新 tag 时脚本直接跳过提交，不会产生空跑。
         - name: 同步镜像清单到 docker-mirror

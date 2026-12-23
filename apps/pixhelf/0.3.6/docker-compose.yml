@@ -1,9 +1,9 @@
 services:
   pixhelf:
-    image: ghcr.nju.edu.cn/sfr1103/dh-pixhelf:0.3.6
+    image: ghcr.nju.edu.cn/sfr97/dh-pixhelf:0.3.6
     # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
     # Swap the line above for the line below if the mirror is unreachable.
-    # image: ghcr.io/sfr1103/dh-pixhelf:0.3.6
+    # image: ghcr.io/sfr97/dh-pixhelf:0.3.6
     # Upstream image: eureka6688/pixhelf:0.3.6
     container_name: ${CONTAINER_NAME}
     restart: always

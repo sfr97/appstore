@@ -1,9 +1,9 @@
 services:
   ghproxy:
-    image: ghcr.nju.edu.cn/sfr1103/dh-ghproxy:4.3.4
+    image: ghcr.nju.edu.cn/sfr97/dh-ghproxy:4.3.4
     # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
     # Swap the line above for the line below if the mirror is unreachable.
-    # image: ghcr.io/sfr1103/dh-ghproxy:4.3.4
+    # image: ghcr.io/sfr97/dh-ghproxy:4.3.4
     # Upstream image: wjqserver/ghproxy:4.3.4
     container_name: ${CONTAINER_NAME}
     restart: always

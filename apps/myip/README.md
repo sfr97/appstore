@@ -4,7 +4,7 @@
 
 - 上游项目：https://github.com/jason5ng32/MyIP
 - 官方文档：https://docs.ipcheck.ing
-- 镜像地址：`ghcr.io/sfr1103/dh-myip`（国内可换 `ghcr.nju.edu.cn/sfr1103/dh-myip`；上游 `jason5ng32/myip`，tag 带 `v` 前缀，如 `v8.2.0`）
+- 镜像地址：`ghcr.io/sfr97/dh-myip`（国内可换 `ghcr.nju.edu.cn/sfr97/dh-myip`；上游 `jason5ng32/myip`，tag 带 `v` 前缀，如 `v8.2.0`）
 - 在线体验：https://ipcheck.ing
 - 默认端口：18966
 

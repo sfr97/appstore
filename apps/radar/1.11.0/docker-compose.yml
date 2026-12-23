@@ -2,10 +2,10 @@ services:
   radar:
     container_name: ${CONTAINER_NAME}
     # Docker Hub tags: latest, v1.1.14, or a git short SHA.
-    image: ghcr.nju.edu.cn/sfr1103/dh-freebie-radar:v1.11.0
+    image: ghcr.nju.edu.cn/sfr97/dh-freebie-radar:v1.11.0
     # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
     # Swap the line above for the line below if the mirror is unreachable.
-    # image: ghcr.io/sfr1103/dh-freebie-radar:v1.11.0
+    # image: ghcr.io/sfr97/dh-freebie-radar:v1.11.0
     # Upstream image: zichuanlan/freebie-radar:v1.11.0
     restart: unless-stopped
     # Upstream caps the process at 2GB/192MB heap; 256m keeps the collector
