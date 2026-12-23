@@ -1,0 +1,42 @@
+# 1Panel 官方商店（1Panel-dev/appstore）里这批应用的镜像，非本仓库自建应用，
+# 同样转存到 ghcr.io/sfr97，供 1Panel 用户从 ghcr.nju.edu.cn 加速拉取。
+# 格式：源镜像 | 目标镜像（ghcr.io/sfr97/ 之后的部分）
+# 源为 Docker Hub 裸名；上游本来就在 ghcr 的写成 ghcr.io/<ns>/<repo>:<tag>
+# 本文件由人工维护，scripts/sync_mirror_list.py 生成 mirror.txt 时会原样合并。
+
+# mysql
+mysql:8.4.13|dh-mysql:8.4.13
+# redis
+redis:8.12.2|dh-redis:8.12.2
+# phpmyadmin
+phpmyadmin:5.2.3|dh-phpmyadmin:5.2.3
+# memcached
+memcached:1.6.22-alpine3.18|dh-memcached:1.6.22-alpine3.18
+# uptime-kuma
+louislam/uptime-kuma:2.5.13|dh-uptime-kuma:2.5.13
+# qinglong
+whyour/qinglong:2.25.0-debian|dh-qinglong:2.25.0-debian
+# beszel
+henrygd/beszel:0.21.2|dh-beszel:0.21.2
+# komari
+ghcr.io/komari-monitor/komari:1.7.0|dh-komari:1.7.0
+# rustdesk
+rustdesk/rustdesk-server-s6:1.1.16|dh-rustdesk-server-s6:1.1.16
+# openlist
+openlistteam/openlist:latest|dh-openlist:latest
+# alist
+xhofe/alist:v3.70.0|dh-alist:v3.70.0
+# umami
+ghcr.io/umami-software/umami:3.5.1|dh-umami:3.5.1
+# bitwarden（vaultwarden）
+vaultwarden/server:1.38.0-alpine|dh-vaultwarden:1.38.0-alpine
+# hermes-agent
+1panel/hermes-agent:1.0.8|dh-hermes-agent:1.0.8
+# deepseek-harness
+1panel/deepseek-harness:0.3.0-rc.4|dh-deepseek-harness:0.3.0-rc.4
+# openclaw
+1panel/openclaw:2026.12.17|dh-openclaw:2026.12.17
+# openresty
+1panel/openresty:1.31.9.1-2-1-noble|dh-openresty:1.31.9.1-2-1-noble
+# qwenpaw
+agentscope/qwenpaw:v2.3.1|dh-qwenpaw:v2.3.1

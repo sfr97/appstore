@@ -73,13 +73,25 @@ def collect(apps_dir: pathlib.Path) -> list[tuple[str, list[tuple[str, str]]]]:
     return sorted(groups.items(), key=lambda kv: kv[0])
 
 
-def render(groups) -> str:
+def render(groups, extra_body: str = "") -> str:
     out = [HEADER]
     for app, rows in groups:
         out.append(f"\n# {app}")
         for src, dst in rows:
             out.append(f"{src}|{dst}")
-    return "\n".join(out).rstrip() + "\n"
+    text = "\n".join(out).rstrip() + "\n"
+    if extra_body.strip():
+        text += "\n" + extra_body.strip() + "\n"
+    return text
+
+
+def read_extra(path: pathlib.Path) -> str:
+    """人工维护的补充清单（1Panel 官方应用镜像），取第一个空行之后的内容。"""
+    if not path.exists():
+        return ""
+    raw = path.read_text(encoding="utf-8")
+    parts = raw.split("\n\n", 1)
+    return parts[1] if len(parts) == 2 else ""
 
 
 def push(text: str, repo: str, token: str, message: str) -> int:
@@ -113,6 +125,7 @@ def push(text: str, repo: str, token: str, message: str) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apps", default="apps")
+    ap.add_argument("--extra", default="extra-mirrors.txt", help="人工维护的补充镜像清单")
     ap.add_argument("--out", default="mirror.txt")
     ap.add_argument("--repo", default="", help="如 github.com/sfr97/docker-mirror")
     ap.add_argument("--token-env", default="GITHUB_TOKEN")
@@ -120,10 +133,12 @@ def main() -> int:
     args = ap.parse_args()
 
     groups = collect(pathlib.Path(args.apps))
-    text = render(groups)
+    extra_body = read_extra(pathlib.Path(args.extra))
+    text = render(groups, extra_body)
     pathlib.Path(args.out).write_text(text, encoding="utf-8")
     total = sum(len(rows) for _, rows in groups)
-    print(f"生成 {args.out}：{len(groups)} 个应用、{total} 个镜像 tag")
+    extra_n = len([l for l in extra_body.splitlines() if "|" in l and not l.strip().startswith("#")])
+    print(f"生成 {args.out}：{len(groups)} 个应用、{total} 个镜像 tag，补充清单 {extra_n} 个")
 
     if not args.repo:
         return 0
