@@ -31,6 +31,8 @@ import shutil
 import sys
 from pathlib import Path
 
+import yaml
+
 # Files inside a version dir that are runtime state, not package content.
 SKIP_COPY = {"data", "config", "downloads"}
 
@@ -49,12 +51,22 @@ def is_pinned_dir(name: str) -> bool:
 
 
 def version_sort_key(name: str) -> tuple:
-    """Numeric-aware sort key so 0.10.0 > 0.9.0; unnumbered dirs rank lowest."""
-    m = re.match(r"v?(\d+(?:\.\d+)*)", name)
+    """Numeric-aware sort key so 0.10.0 > 0.9.0; unnumbered dirs rank lowest.
+
+    预发布段必须参与比较，否则 1.0.0-rc.49 / rc.50 / rc.53 的 core 全相同，
+    保留窗口会随机把最新的 rc 当成最老的删掉。这里按段内数字比，且无后缀的
+    正式版高于同 core 的任何预发布。
+    """
+    m = re.match(r"v?(\d+(?:\.\d+)*)(?:-(.+))?$", name)
     if not m:
-        return ((-1,), ())
+        return ((-1,), (), (), name)
     core = [int(x) for x in m.group(1).split(".")]
-    return ((0,), tuple(core))
+    pre = m.group(2)
+    if pre is None:
+        pre_key = ((1,), ())
+    else:
+        pre_key = ((0,), tuple(int(x) for x in re.findall(r"\d+", pre)), pre)
+    return ((0,), tuple(core), pre_key, name)
 
 
 def prune_old_versions(app_dir: Path, keep: int = KEEP_VERSIONS) -> list[str]:
@@ -234,9 +246,20 @@ def main() -> int:
         print(f"{key}: {u['current_dir']} -> {new_dir_name}  ({', '.join(refs)})", flush=True)
         applied.append({"app": key, "version": new_dir_name, "image": refs[0]})
 
-        removed = prune_old_versions(app_dir, keep=args.keep)
+        keep = args.keep
+        meta = app_dir / "data.yml"
+        if meta.exists():
+            try:
+                props = ((yaml.safe_load(meta.read_text(encoding="utf-8")) or {})
+                         .get("additionalProperties") or {})
+                # 应用级保留窗口：上游发版很密的应用（如 new-api 的 rc 线）可以单独放宽。
+                if isinstance(props.get("keepVersions"), int) and props["keepVersions"] > 0:
+                    keep = props["keepVersions"]
+            except yaml.YAMLError:
+                pass
+        removed = prune_old_versions(app_dir, keep=keep)
         if removed:
-            print(f"{key}: evicted oldest beyond {args.keep}: {', '.join(removed)}", flush=True)
+            print(f"{key}: evicted oldest beyond {keep}: {', '.join(removed)}", flush=True)
 
     print(f"\napplied {len(applied)} new version dir(s)")
     return 0

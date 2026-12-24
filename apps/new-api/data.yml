@@ -36,3 +36,4 @@ additionalProperties:
   # 但镜像仍需通过 validate_mirrors 的可用性门禁才会真正上架。
   allowPrerelease: true
   allowMajor: true
+  keepVersions: 5
