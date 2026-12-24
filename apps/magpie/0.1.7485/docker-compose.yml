@@ -3,10 +3,10 @@ services:
     # The installer substitutes the instance name, so several instances can
     # coexist on one host.
     container_name: ${CONTAINER_NAME}
-    image: ghcr.nju.edu.cn/yetone/magpie:0.1.7193
+    image: ghcr.nju.edu.cn/yetone/magpie:0.1.7485
     # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
     # Swap the line above for the line below if the mirror is unreachable.
-    # image: ghcr.io/yetone/magpie:0.1.7193
+    # image: ghcr.io/yetone/magpie:0.1.7485
     restart: always
     # The image's default command is `magpie serve`, the gateway alone with no
     # browser UI. `web --addr 0.0.0.0:3430 --no-open` adds the UI on 3430 and

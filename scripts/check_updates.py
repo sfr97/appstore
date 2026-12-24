@@ -142,7 +142,9 @@ def fetch_tags(registry: str, repo: str, limit_pages: int = 60) -> list[str]:
         headers["Authorization"] = f"Bearer {token}"
 
     tags: list[str] = []
-    url: str | None = f"{api}/v2/{repo}/tags/list?n=100"
+    # 每页 1000 条（registry 单页上限）：magpie 这类每天多次构建的仓库有 2 万多 tag，
+    # 用默认的 100 条要翻 240 页、还容易被 60 页上限截断，永远看不到最新版本。
+    url: str | None = f"{api}/v2/{repo}/tags/list?n=1000"
     pages = 0
     while url and pages < limit_pages:
         try:
@@ -203,6 +205,10 @@ def current_image(app_dir: Path) -> tuple[str, str]:
                 f"{app_dir.name}: mirrored to {image} but no '# Upstream image:' line in {compose.name}"
             )
         image = up.group(1).strip()
+    # 直连南大的第三方镜像（yetone/magpie 这类未转存的应用）：南大只是 pull 反代，
+    # 不提供 /tags/list，拿它的地址去探测永远是失败，必须回到 ghcr.io 原地址。
+    if image.startswith("ghcr.nju.edu.cn/"):
+        image = "ghcr.io/" + image[len("ghcr.nju.edu.cn/"):]
     return image, newest
 
 
@@ -252,6 +258,47 @@ def suffix_family(tag: str) -> str:
     return re.sub(r"\d+(?:\.\d+)+$", "", first).lower()
 
 
+def tag_suffix(tag: str) -> str:
+    """版本号后面的完整变体后缀，原样返回。
+
+    '19.0-alpine'      -> 'alpine'
+    '19.0-alpine3.25'  -> 'alpine3.25'
+    '1.6.22-alpine3.18'-> 'alpine3.18'
+    '1.1.16'           -> ''
+    """
+    m = re.fullmatch(r"v?(\d+(?:\.\d+)*)((?:-[\w.]+)+)", PRERELEASE_RE.sub("", tag))
+    return (m.group(2) if m else "").lower()
+
+
+def tag_core(tag: str) -> tuple | None:
+    """数值归一后的版本核心：'19' 与 '19.0' 视为同一个版本。"""
+    m = re.match(r"v?(\d+(?:\.\d+)*)", tag)
+    if not m:
+        return None
+    parts = [int(x) for x in m.group(1).split(".")]
+    while len(parts) > 1 and parts[-1] == 0:
+        parts.pop()
+    return tuple(parts)
+
+
+def same_version_restyle(cur_tag: str, cand: str) -> bool:
+    """同一版本号只是换个更细的基础镜像标签（19.0-alpine -> 19-alpine3.25）。
+
+    这不是上游发布新版本，而是基础镜像带上了编译器/发行版版本号（alpine3.18 ->
+    alpine3.19 同理）。跟着它升级会每隔几周凭空多出一个「新版本」，所以按同版本
+    处理、不采用；版本核心变了才允许升级。
+    """
+    cur_core, cand_core = tag_core(cur_tag), tag_core(cand)
+    if not cur_core or cur_core != cand_core:
+        return False
+    cur_suf, cand_suf = tag_suffix(cur_tag), tag_suffix(cand)
+    if not cur_suf or not cand_suf:
+        return False
+    # 去掉尾部数字后的「基础镜像族」相同，就是同一版本的不同标签写法
+    base = lambda s: re.sub(r"\d+(?:\.\d+)*$", "", s)
+    return base(cur_suf) == base(cand_suf)
+
+
 def pick_candidate(tags: list[str], current_tag: str, existing: list[str],
                    allow_prerelease: bool = False) -> str | None:
     """Highest tagged release strictly newer than current and not already present."""
@@ -281,6 +328,8 @@ def pick_candidate(tags: list[str], current_tag: str, existing: list[str],
     # 无后缀的应用也不能跳到 -i386 / -ffmpeg 这类变体。
     cur_family = suffix_family(current_tag)
     candidates = [t for t in candidates if suffix_family(t) == cur_family]
+    # 同版本换更细的基础镜像标签不算升级
+    candidates = [t for t in candidates if not same_version_restyle(current_tag, t)]
     if not candidates:
         return None
 

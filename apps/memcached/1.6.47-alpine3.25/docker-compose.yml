@@ -1,0 +1,19 @@
+services:
+  memcached:
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:11211"
+    command: memcached -m ${MEM_CACHED}
+    image: ghcr.nju.edu.cn/sfr97/dh-memcached:1.6.47-alpine3.25
+    # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
+    # Swap the line above for the line below if the mirror is unreachable.
+    # image: ghcr.io/sfr97/dh-memcached:1.6.47-alpine3.25
+    # Upstream image: memcached:1.6.47-alpine3.25
+    labels:  
+      createdBy: "Apps"
+networks:  
+  1panel-network:  
+    external: true

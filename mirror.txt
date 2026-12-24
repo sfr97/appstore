@@ -49,6 +49,7 @@ ponphil/litepan:beta|dh-litepan:beta
 
 # memcached
 memcached:1.6.22-alpine3.18|dh-memcached:1.6.22-alpine3.18
+memcached:1.6.47-alpine3.25|dh-memcached:1.6.47-alpine3.25
 
 # mongodb
 mongo:7.0.50|dh-mongodb:7.0.50
@@ -99,9 +100,9 @@ postgres:19.0-alpine|dh-postgres:19.0-alpine
 whyour/qinglong:2.25.0-debian|dh-qinglong:2.25.0-debian
 
 # radar
-zichuanlan/freebie-radar:v1.1.15|dh-freebie-radar:v1.1.15
 zichuanlan/freebie-radar:v1.11.0|dh-freebie-radar:v1.11.0
 zichuanlan/freebie-radar:v1.15.0|dh-freebie-radar:v1.15.0
+zichuanlan/freebie-radar:v1.16.0|dh-freebie-radar:v1.16.0
 
 # redis
 redis:6.2.24|dh-redis:6.2.24
