@@ -130,6 +130,10 @@ def fetch_tags(registry: str, repo: str, limit_pages: int = 60) -> list[str]:
     """Fetch ALL tags, following the Link: rel="next" pagination."""
     if registry in ("docker.io", "index.docker.io"):
         api = "https://registry-1.docker.io"
+        # 官方镜像在 compose 里写作 mysql:8.4.13，registry 里却是 library/mysql；
+        # 少了这个前缀，token 拿到的 scope 与仓库不匹配，tags/list 一律 401。
+        if "/" not in repo:
+            repo = f"library/{repo}"
     else:
         api = f"https://{registry}"
     token = docker_token(registry, repo)
