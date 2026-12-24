@@ -8,28 +8,32 @@ Sub2API 是开源的 AI 订阅转 API 网关：把 Claude、OpenAI、Gemini、Gr
 
 ## 安装前置
 
-Sub2API 自身不内置数据库，启动前需要准备好：
+Sub2API 需要 PostgreSQL 和 Redis，安装时直接在表单里选已经装好的服务即可：
 
-1. **PostgreSQL**（建议 15 及以上）。先在 1Panel 应用商店安装 PostgreSQL，并建库 `sub2api`。
-2. **Redis**（建议 7 及以上）。同样先用 1Panel 安装 Redis。
+1. 先在 1Panel 应用商店安装 **PostgreSQL**（建议 15 及以上）。
+2. 同样安装 **Redis**（建议 7 及以上）。
 
-安装本应用时把两个连接串填进表单：
+安装本应用时，「数据库服务」选 PostgreSQL、「Redis 服务」选已装的 Redis；数据库名、用户、
+密码都是由 1Panel 生成并自动注入的（表单里带「随机」标记），不需要自己拼连接串。
 
-- `DATABASE_URL`：`postgres://用户:密码@主机:5432/sub2api?sslmode=disable`
-- `REDIS_URL`：`redis://主机:6379`
+## 表单字段
 
-容器在 `1panel-network` 内，主机名可以直接写容器名（如 `1panel-postgresql`、`1panel-redis`）。
+| 字段 | 说明 | 默认 |
+|------|------|------|
+| 数据库服务 | 选择已安装的 PostgreSQL | PostgreSQL |
+| 数据库名 / 用户 / 密码 | 由 1Panel 随机生成并注入 | sub2api |
+| Redis 服务 | 选择已安装的 Redis | - |
+| 端口 | 对外端口，容器内固定 8080 | 8080 |
+| 服务模式 | `release` 或 `debug` | release |
+| 运行模式 | `standard` 完整 SaaS；`simple` 内部自用，跳过计费/余额校验 | standard |
+| 管理员邮箱 / 密码 | 首个管理员账号；密码 8-72 位 | - |
+| JWT 密钥 | 登录态签名密钥，随机生成。<br>**留空或每次变化会导致重启后所有用户掉登录** | 随机 |
+| TOTP 加密密钥 | 双因素认证密钥加密用，随机生成。<br>**变化会导致已有 2FA 配置失效** | 随机 |
+| 时区 | 容器时区 | Asia/Shanghai |
+| GitHub 代理 | 在线更新与定价数据拉取用，可留空直连 | 空 |
 
-## 端口与环境变量
-
-| 变量 | 说明 | 必填 | 默认 |
-|------|------|------|------|
-| `PANEL_APP_PORT_HTTP` | 对外端口，容器内固定 8080 | 是 | 8080 |
-| `DATABASE_URL` | PostgreSQL 连接串 | 是 | - |
-| `REDIS_URL` | Redis 连接串 | 是 | - |
-| `TZ` | 时区 | 是 | Asia/Shanghai |
-
-应用启动时会自动执行数据库迁移；若 PostgreSQL 还在恢复中，它会带退避重试直到数据库可用。
+应用启动时会自动执行数据库迁移（`AUTO_SETUP=true`），不需要额外跑安装向导；数据持久化在
+`./data`（含自动生成的 `config.yaml` 与日志）。
 
 ## 版本与镜像来源
 

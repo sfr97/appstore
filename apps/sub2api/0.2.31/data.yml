@@ -1,5 +1,79 @@
 additionalProperties:
   formFields:
+  - child:
+      default: ""
+      envKey: PANEL_DB_HOST
+      required: true
+      type: service
+    default: postgresql
+    envKey: PANEL_DB_TYPE
+    labelEn: Database Service
+    labelZh: 数据库服务
+    label:
+      en: Database Service
+      zh: 数据库服务
+      zh-Hant: 資料庫服務
+    required: true
+    type: apps
+    values:
+      - label: PostgreSQL
+        value: postgresql
+  - default: sub2api
+    envKey: PANEL_DB_NAME
+    labelEn: Database
+    labelZh: 数据库名
+    label:
+      en: Database
+      zh: 数据库名
+      zh-Hant: 資料庫名
+    random: true
+    required: true
+    rule: paramCommon
+    type: text
+  - default: sub2api
+    envKey: PANEL_DB_USER
+    labelEn: Database User
+    labelZh: 数据库用户
+    label:
+      en: Database User
+      zh: 数据库用户
+      zh-Hant: 資料庫用戶
+    random: true
+    required: true
+    rule: paramCommon
+    type: text
+  - default: ""
+    envKey: PANEL_DB_USER_PASSWORD
+    labelEn: Database Password
+    labelZh: 数据库密码
+    label:
+      en: Database Password
+      zh: 数据库密码
+      zh-Hant: 資料庫密碼
+    random: true
+    required: true
+    type: password
+  - default: ""
+    envKey: PANEL_REDIS_HOST
+    key: redis
+    labelEn: Redis Service
+    labelZh: Redis 服务
+    label:
+      en: Redis Service
+      zh: Redis 服务
+      zh-Hant: Redis 服務
+    required: true
+    type: service
+  - default: ""
+    disabled: true
+    envKey: PANEL_REDIS_ROOT_PASSWORD
+    labelEn: Redis Password
+    labelZh: Redis 密码
+    label:
+      en: Redis Password
+      zh: Redis 密码
+      zh-Hant: Redis 密碼
+    type: text
   - default: 8080
     edit: true
     envKey: PANEL_APP_PORT_HTTP
@@ -12,26 +86,83 @@ additionalProperties:
     required: true
     rule: paramPort
     type: number
-  - default: ''
+  - default: release
     edit: true
-    envKey: DATABASE_URL
-    labelEn: postgres://user:pass@host:5432/sub2api?sslmode=disable
-    labelZh: PostgreSQL 连接串（postgres://用户:密码@主机:5432/sub2api?sslmode=disable）
+    envKey: SERVER_MODE
+    labelEn: Server Mode
+    labelZh: 服务模式
     label:
-      en: postgres://user:pass@host:5432/sub2api?sslmode=disable
-      zh: PostgreSQL 连接串（postgres://用户:密码@主机:5432/sub2api?sslmode=disable）
-      zh-Hant: PostgreSQL 連線字串（postgres://使用者:密碼@主機:5432/sub2api?sslmode=disable）
+      en: Server Mode
+      zh: 服务模式
+      zh-Hant: 服務模式
+    required: true
+    type: select
+    values:
+      - label: release
+        value: release
+      - label: debug
+        value: debug
+  - default: standard
+    edit: true
+    envKey: RUN_MODE
+    labelEn: Run Mode
+    labelZh: 运行模式
+    label:
+      en: Run Mode
+      zh: 运行模式
+      zh-Hant: 執行模式
+    required: true
+    type: select
+    values:
+      - label: standard
+        value: standard
+      - label: simple
+        value: simple
+  - default: ""
+    edit: true
+    envKey: ADMIN_EMAIL
+    labelEn: Admin Email
+    labelZh: 管理员邮箱
+    label:
+      en: Admin Email
+      zh: 管理员邮箱
+      zh-Hant: 管理員信箱
     required: true
     type: text
-  - default: ''
+  - default: ""
     edit: true
-    envKey: REDIS_URL
-    labelEn: redis://host:6379
-    labelZh: Redis 连接串（redis://主机:6379）
+    envKey: ADMIN_PASSWORD
+    labelEn: Admin Password (8-72 bytes)
+    labelZh: 管理员密码（8-72 位）
     label:
-      en: redis://host:6379
-      zh: Redis 连接串（redis://主机:6379）
-      zh-Hant: Redis 連線字串（redis://主機:6379）
+      en: Admin Password (8-72 bytes)
+      zh: 管理员密码（8-72 位）
+      zh-Hant: 管理員密碼（8-72 位）
+    required: true
+    rule: paramComplexity
+    type: password
+  - default: ""
+    edit: true
+    envKey: JWT_SECRET
+    labelEn: JWT Secret (random hex)
+    labelZh: JWT 密钥（随机字符串）
+    label:
+      en: JWT Secret (random hex)
+      zh: JWT 密钥（随机字符串）
+      zh-Hant: JWT 密鑰（隨機字串）
+    random: true
+    required: true
+    type: text
+  - default: ""
+    edit: true
+    envKey: TOTP_ENCRYPTION_KEY
+    labelEn: TOTP Encryption Key (random hex)
+    labelZh: TOTP 加密密钥（随机字符串）
+    label:
+      en: TOTP Encryption Key (random hex)
+      zh: TOTP 加密密钥（随机字符串）
+      zh-Hant: TOTP 加密密鑰（隨機字串）
+    random: true
     required: true
     type: text
   - default: Asia/Shanghai
@@ -44,4 +175,15 @@ additionalProperties:
       zh: 时区
       zh-Hant: 時區
     required: true
+    type: text
+  - default: ""
+    edit: true
+    envKey: UPDATE_PROXY_URL
+    labelEn: GitHub Proxy (optional)
+    labelZh: GitHub 代理（可选，留空直连）
+    label:
+      en: GitHub Proxy (optional)
+      zh: GitHub 代理（可选，留空直连）
+      zh-Hant: GitHub 代理（可選，留空直連）
+    required: false
     type: text
