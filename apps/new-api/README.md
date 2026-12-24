@@ -73,8 +73,11 @@
 
 </details>
 
-## 镜像来源
+## 版本与镜像来源
 
-`docker-compose.yml` 与 1Panel 官方应用商店（[1Panel-dev/appstore](https://github.com/1Panel-dev/appstore)）一致，
-只把 image 换成本仓库转存的 `ghcr.io/sfr97/dh-new-api`，国内走南京大学代理 `ghcr.nju.edu.cn` 拉取。
+上游 `calciumion/new-api` 在 `v0.13.2` 之后只发 `v1.0.0-rc.X`，没有新的稳定版，1Panel 官方商店仍停在 `0.13.2`。
+本仓库因此改为直接跟随 Docker 上游：保留最近 5 个版本（`v1.0.0-rc.49` ~ `v1.0.0-rc.53`）加 `latest`。
+
+`docker-compose.yml` 主体配置与 1Panel 官方应用商店一致，只把 image 换成本仓库转存的 `ghcr.io/sfr97/dh-new-api`，
+国内走南京大学代理 `ghcr.nju.edu.cn` 拉取；南大不通时把主 image 换注释里的 `ghcr.io` 那行即可。
 原镜像在 CNB 制品库（`docker.cnb.cool`）是私有的，1Panel 匿名拉取会 401 失败，这里改走 public 的 ghcr。

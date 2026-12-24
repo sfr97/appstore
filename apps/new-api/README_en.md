@@ -72,8 +72,13 @@ For detailed features, please refer to [Features Introduction](https://docs.newa
 
 </details>
 
-## 镜像来源
+## Versions and image source
 
-`docker-compose.yml` 与 1Panel 官方应用商店（[1Panel-dev/appstore](https://github.com/1Panel-dev/appstore)）一致，
-只把 image 换成本仓库转存的 `ghcr.io/sfr97/dh-new-api`，国内走南京大学代理 `ghcr.nju.edu.cn` 拉取。
-原镜像在 CNB 制品库（`docker.cnb.cool`）是私有的，1Panel 匿名拉取会 401 失败，这里改走 public 的 ghcr。
+Upstream `calciumion/new-api` has shipped only `v1.0.0-rc.X` builds since `v0.13.2`, and the 1Panel official store is
+still pinned to `0.13.2`. This package follows Docker upstream directly instead: the latest 5 versions
+(`v1.0.0-rc.49` ~ `v1.0.0-rc.53`) plus `latest`.
+
+The body of `docker-compose.yml` matches the 1Panel official store; only the image is swapped to the mirrored
+`ghcr.io/sfr97/dh-new-api`, pulled through the Nanjing University proxy `ghcr.nju.edu.cn` (switch to the commented
+`ghcr.io` line if the mirror is unreachable). The upstream image lives in a private CNB registry
+(`docker.cnb.cool`) where anonymous 1Panel pulls get 401, so this package uses the public ghcr copy.
