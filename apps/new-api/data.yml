@@ -32,3 +32,7 @@ additionalProperties:
   document: https://www.newapi.ai/guide/
   architectures:
     - amd64
+  # 上游 v0.13.2 之后只发 v1.0.0-rc.X，没有稳定版；放开预发布与跨大版本，
+  # 但镜像仍需通过 validate_mirrors 的可用性门禁才会真正上架。
+  allowPrerelease: true
+  allowMajor: true

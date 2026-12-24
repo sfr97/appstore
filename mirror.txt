@@ -62,7 +62,12 @@ mysql:8.0.46|dh-mysql:8.0.46
 mysql:8.4.13|dh-mysql:8.4.13
 
 # new-api
-calciumion/new-api:v0.13.2|dh-new-api:v0.13.2
+calciumion/new-api:v1.0.0-rc.49|dh-new-api:v1.0.0-rc.49
+calciumion/new-api:v1.0.0-rc.50|dh-new-api:v1.0.0-rc.50
+calciumion/new-api:v1.0.0-rc.51|dh-new-api:v1.0.0-rc.51
+calciumion/new-api:v1.0.0-rc.52|dh-new-api:v1.0.0-rc.52
+calciumion/new-api:v1.0.0-rc.53|dh-new-api:v1.0.0-rc.53
+calciumion/new-api:latest|dh-new-api:latest
 
 # oneimg
 onexru/oneimg-oneimg:4.0.3|dh-oneimg-oneimg:4.0.3
@@ -346,12 +351,3 @@ vaultwarden/server:1.36.0|dh-vaultwarden:1.36.0
 vaultwarden/server:1.35.8|dh-vaultwarden:1.35.8
 
 # new-api
-calciumion/new-api:v0.13.1|dh-new-api:v0.13.1
-calciumion/new-api:v0.13.0|dh-new-api:v0.13.0
-calciumion/new-api:v0.12.15|dh-new-api:v0.12.15
-calciumion/new-api:v0.12.14|dh-new-api:v0.12.14
-calciumion/new-api:v0.12.13|dh-new-api:v0.12.13
-calciumion/new-api:v0.12.12|dh-new-api:v0.12.12
-calciumion/new-api:v0.12.11|dh-new-api:v0.12.11
-calciumion/new-api:v0.12.10|dh-new-api:v0.12.10
-calciumion/new-api:v0.12.9|dh-new-api:v0.12.9

@@ -1,10 +1,10 @@
 services:
   new-api:
-    image: ghcr.nju.edu.cn/sfr97/dh-new-api:v0.13.2
+    image: ghcr.nju.edu.cn/sfr97/dh-new-api:v1.0.0-rc.49
     # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
     # Swap the line above for the line below if the mirror is unreachable.
-    # image: ghcr.io/sfr97/dh-new-api:v0.13.2
-    # Upstream image: calciumion/new-api:v0.13.2
+    # image: ghcr.io/sfr97/dh-new-api:v1.0.0-rc.49
+    # Upstream image: calciumion/new-api:v1.0.0-rc.49
     container_name: ${CONTAINER_NAME}
     restart: always
     ports:

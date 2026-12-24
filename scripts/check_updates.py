@@ -25,6 +25,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import yaml
+
 USER_AGENT = "1panel-appstore-updater"
 RETRY_STATUS = {408, 425, 429, 500, 502, 503, 504}
 
@@ -61,6 +63,10 @@ SEMVER_RE = re.compile(r"^v?(\d+(?:\.\d+)*)(?:-(\w.*))?$")
 # Pre-release / test-build suffixes. Upstreams routinely publish -rc.0,
 # -dev-test-buildN, -alpha, -snapshot etc. Promoting one of those into a "stable"
 # app package would ship an unstable build, so they are never auto-adopted.
+# 多架构变体（-amd64 / -arm64 ...）不是独立版本，开了预发布之后它们会混进
+# 候选里，且字符串比较下 rc.9-arm64 会击败 rc.53，必须单独剔除。
+ARCH_RE = re.compile(r"-(?:amd64|arm64|armv6|armv7|386|s390x|ppc64le|riscv64)$")
+
 PRERELEASE_RE = re.compile(
     r"-(?:rc|alpha|beta|pre|preview|dev|snapshot|test|nightly|canary|edge|"
     r"build|ci|dev-test-build)[\w.-]*$",
@@ -72,13 +78,21 @@ def version_key(tag: str) -> tuple:
     """Sort key that puts higher version numbers last; non-semver sorts lowest."""
     m = SEMVER_RE.match(tag)
     if not m:
-        return ((0,), (), -1, tag)  # unknown/floating dirs rank BELOW every numbered dir
+        return ((0,), (), -1, ((0,),), tag)  # unknown/floating rank BELOW every numbered dir
     core = [int(x) for x in m.group(1).split(".")]
     while len(core) < 4:
         core.append(0)
-    # A release without a suffix is newer than any pre-release of the same core.
-    suffix_rank = 0 if m.group(2) is None else -1
-    return ((1,), tuple(core), suffix_rank, tag)
+    pre = m.group(2)
+    if pre is None:
+        # A release without a suffix is newer than any pre-release of the same core.
+        suffix_rank = 0
+        pre_key = ((1,),)
+    else:
+        # 预发布段按其中的数字比较：rc.53 必须大于 rc.9。
+        # 纯字符串比较会把 rc.9 排到 rc.53 前面。
+        suffix_rank = -1
+        pre_key = ((0,), tuple(int(x) for x in re.findall(r"\d+", pre)), pre)
+    return ((1,), tuple(core), suffix_rank, pre_key, tag)
 
 
 def parse_image(ref: str) -> tuple[str, str]:
@@ -223,6 +237,9 @@ def suffix_family(tag: str) -> str:
     不区分后缀会把「同版本的另一个变体」或「错误架构」当成新版本，所以升级必须留在
     同一个后缀族里（alpine3.18 -> alpine3.19 视为同族）。
     """
+    # 预发布后缀（-rc.53 / -beta.2）不算「变体族」，先剥掉再取族，
+    # 否则开启预发布的应用会永远被自己的后缀挡住。
+    tag = PRERELEASE_RE.sub("", tag)
     m = re.fullmatch(r"v?(\d+(?:\.\d+)*)((?:-[\w.]+)+)", tag)
     if not m:
         return ""
@@ -231,12 +248,16 @@ def suffix_family(tag: str) -> str:
     return re.sub(r"\d+(?:\.\d+)+$", "", first).lower()
 
 
-def pick_candidate(tags: list[str], current_tag: str, existing: list[str]) -> str | None:
+def pick_candidate(tags: list[str], current_tag: str, existing: list[str],
+                   allow_prerelease: bool = False) -> str | None:
     """Highest tagged release strictly newer than current and not already present."""
     have = {v.lstrip("v") for v in existing}
     numbered = [t for t in tags if t not in FLOATING_TAGS and SEMVER_RE.match(t)]
-    # Never adopt a pre-release/test build as a stable version bump.
-    numbered = [t for t in numbered if not PRERELEASE_RE.search(t)]
+    # Never adopt a pre-release/test build as a stable version bump,
+    # unless the app explicitly opts in (upstream only ships rc builds).
+    if not allow_prerelease:
+        numbered = [t for t in numbered if not PRERELEASE_RE.search(t)]
+    numbered = [t for t in numbered if not ARCH_RE.search(t)]
     if not numbered:
         return None
 
@@ -307,6 +328,28 @@ def is_major_jump(current: str, candidate: str) -> bool:
     return a is not None and b is not None and a != b
 
 
+def app_flags(app_dir: Path) -> dict:
+    """应用级开关，写在 apps/<app>/data.yml 的 additionalProperties 里。
+
+    - allowPrerelease: 上游只发 rc/beta 时（如 new-api 的 v1.0.0-rc.X）才允许升到预发布
+    - allowMajor:      允许跨大版本（0.x -> 1.x），默认拦下来要求人工确认环境变量变化
+    """
+    p = app_dir / "data.yml"
+    if not p.exists():
+        return {}
+    try:
+        meta = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    except yaml.YAMLError:
+        return {}
+    props = (meta.get("additionalProperties") or {})
+    out = {}
+    if props.get("allowPrerelease"):
+        out["allow_prerelease"] = True
+    if props.get("allowMajor"):
+        out["allow_major"] = True
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apps", default="apps")
@@ -338,6 +381,8 @@ def main() -> int:
             repo, cur_tag = repo_tag.rsplit(":", 1)
             entry.update(image=image, registry=registry, repo=repo,
                          current_tag=cur_tag, current_dir=cur_dir)
+            flags = app_flags(app_dir)
+            entry.update({k: v for k, v in flags.items()})
             if cur_tag in FLOATING_TAGS:
                 # The dir is pinned to a floating tag, but upstream may have started
                 # publishing versioned tags. If so, promote to a numbered dir.
@@ -361,8 +406,10 @@ def main() -> int:
                 existing = version_dirs(app_dir)
                 tags = fetch_tags(registry, repo)
                 entry["tags_seen"] = len(tags)
-                cand = pick_candidate(tags, cur_tag, existing)
-                if cand and not args.allow_major and is_major_jump(cur_tag, cand):
+                cand = pick_candidate(tags, cur_tag, existing,
+                                      allow_prerelease=flags.get("allow_prerelease", False))
+                if (cand and not (args.allow_major or flags.get("allow_major"))
+                        and is_major_jump(cur_tag, cand)):
                     entry["status"] = "major"
                     entry["next_tag"] = cand
                     entry["note"] = (f"major version jump {cur_tag} -> {cand}; review the "
