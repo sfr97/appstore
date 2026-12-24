@@ -101,6 +101,11 @@ redis:8.12.2|dh-redis:8.12.2
 # rustdesk
 rustdesk/rustdesk-server-s6:1.1.16|dh-rustdesk-server-s6:1.1.16
 
+# sub2api
+weishaw/sub2api:0.2.30|dh-sub2api:0.2.30
+weishaw/sub2api:0.2.31|dh-sub2api:0.2.31
+weishaw/sub2api:0.2.32|dh-sub2api:0.2.32
+
 # taosync
 dr34m/tao-sync:v0.5.4|dh-tao-sync:v0.5.4
 dr34m/tao-sync:v0.5.5|dh-tao-sync:v0.5.5

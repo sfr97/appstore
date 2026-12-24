@@ -1,0 +1,27 @@
+name: Sub2API
+tags:
+  - AI
+title: AI 订阅统一转 API 网关
+description: 把 Claude、OpenAI、Gemini、Grok 等订阅账号统一接入成标准 API，支持拼车共享与成本分摊
+additionalProperties:
+  key: sub2api
+  name: Sub2API
+  tags:
+    - AI
+  shortDescZh: AI 订阅统一转 API 网关，支持拼车共享与成本分摊
+  shortDescEn: One API gateway for AI subscriptions, with shared quotas and cost splitting
+  description:
+    en: One API gateway for Claude, OpenAI, Gemini and Grok subscriptions; supports shared quotas and cost splitting.
+    zh: 把 Claude、OpenAI、Gemini、Grok 等订阅统一接入成标准 API，支持拼车共享与成本分摊。
+    zh-Hant: 把 Claude、OpenAI、Gemini、Grok 等訂閱統一接入成標準 API，支援拼車共享與成本分攤。
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  recommend: 0
+  batchInstallSupport: true
+  website: https://github.com/Wei-Shaw/sub2api
+  github: https://github.com/Wei-Shaw/sub2api
+  document: https://github.com/Wei-Shaw/sub2api#readme
+  architectures:
+    - amd64
+    - arm64

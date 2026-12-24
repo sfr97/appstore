@@ -1,0 +1,47 @@
+additionalProperties:
+  formFields:
+  - default: 8080
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    labelEn: Port
+    labelZh: 端口
+    label:
+      en: Port
+      zh: 端口
+      zh-Hant: 埠
+    required: true
+    rule: paramPort
+    type: number
+  - default: ''
+    edit: true
+    envKey: DATABASE_URL
+    labelEn: postgres://user:pass@host:5432/sub2api?sslmode=disable
+    labelZh: PostgreSQL 连接串（postgres://用户:密码@主机:5432/sub2api?sslmode=disable）
+    label:
+      en: postgres://user:pass@host:5432/sub2api?sslmode=disable
+      zh: PostgreSQL 连接串（postgres://用户:密码@主机:5432/sub2api?sslmode=disable）
+      zh-Hant: PostgreSQL 連線字串（postgres://使用者:密碼@主機:5432/sub2api?sslmode=disable）
+    required: true
+    type: text
+  - default: ''
+    edit: true
+    envKey: REDIS_URL
+    labelEn: redis://host:6379
+    labelZh: Redis 连接串（redis://主机:6379）
+    label:
+      en: redis://host:6379
+      zh: Redis 连接串（redis://主机:6379）
+      zh-Hant: Redis 連線字串（redis://主機:6379）
+    required: true
+    type: text
+  - default: Asia/Shanghai
+    edit: true
+    envKey: TZ
+    labelEn: Time Zone
+    labelZh: 时区
+    label:
+      en: Time Zone
+      zh: 时区
+      zh-Hant: 時區
+    required: true
+    type: text
