@@ -292,6 +292,23 @@ def pick_candidate(tags: list[str], current_tag: str, existing: list[str],
     return best
 
 
+def same_major_candidate(tags: list[str], current_tag: str, existing: list[str],
+                         allow_prerelease: bool = False) -> str | None:
+    """当前大版本内的最高补丁，给「上游出了新大版本但没开 allowMajor」的情况兜底。
+
+    没有这个兜底时，pick_candidate 永远返回最高的大版本，应用就被判成 major 并整个停更，
+    连自己大版本内的安全补丁都不再跟进（mysql 停在 8.4.13 就是这么来的）。
+    """
+    m = re.match(r"v?(\d+)", current_tag)
+    if not m:
+        return None
+    prefix = re.compile(rf"^v?{m.group(1)}(?:\.|$)")
+    same = [t for t in tags if prefix.match(t)]
+    if not same:
+        return None
+    return pick_candidate(same, current_tag, existing, allow_prerelease=allow_prerelease)
+
+
 def pick_float_split(tags: list[str], existing: list[str], current_dir: str) -> str | None:
     """A dir pinned to a floating tag (e.g. 'latest') while upstream has started
     publishing versioned tags. Return the highest numbered tag not yet present, or
@@ -414,10 +431,20 @@ def main() -> int:
                                       allow_prerelease=flags.get("allow_prerelease", False))
                 if (cand and not (args.allow_major or flags.get("allow_major"))
                         and is_major_jump(cur_tag, cand)):
-                    entry["status"] = "major"
-                    entry["next_tag"] = cand
-                    entry["note"] = (f"major version jump {cur_tag} -> {cand}; review the "
-                                     f"compose/env changes, then rerun with --allow-major")
+                    # 大版本没开：先在当前大版本内跟补丁，别让整个应用停更
+                    same = same_major_candidate(
+                        tags, cur_tag, existing,
+                        allow_prerelease=flags.get("allow_prerelease", False))
+                    if same:
+                        entry["status"] = "update"
+                        entry["next_tag"] = same
+                        entry["note"] = (f"same-major patch {cur_tag} -> {same}; "
+                                         f"major {cand} held for manual review")
+                    else:
+                        entry["status"] = "major"
+                        entry["next_tag"] = cand
+                        entry["note"] = (f"major version jump {cur_tag} -> {cand}; review the "
+                                         f"compose/env changes, then rerun with --allow-major")
                 elif cand:
                     entry["status"] = "update"
                     entry["next_tag"] = cand
