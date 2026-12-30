@@ -1,0 +1,28 @@
+services:
+  next-whois:
+    # The instance name is substituted by 1Panel at install time, so several
+    # instances can coexist on one host.
+    container_name: ${CONTAINER_NAME}
+    # Upstream publishes only the "latest" tag on Docker Hub; there is no
+    # versioned tag to pin to. The image is amd64 + arm64.
+    image: programzmh/next-whois-ui:latest
+    # Mirror target once synced: ghcr.nju.edu.cn/sfr97/dh-next-whois:latest
+    # (swap it in for the line above if Docker Hub is unreachable)
+    restart: unless-stopped
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:3000"
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      # All other settings are optional and already defaulted in the build.
+      # NEXT_PUBLIC_* values are inlined by Next.js at build time, so changing
+      # them here has no effect on the rendered UI; edit the site title there.
+      # Redis caching stays off until REDIS_HOST is given, so none is bundled.
+    labels:
+      createdBy: "Apps"
+
+    networks:
+      - 1panel-network
+
+networks:
+  1panel-network:
+    external: true

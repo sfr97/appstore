@@ -7,9 +7,6 @@
 # mediago
 caorushizi/mediago:3.6.0|dh-mediago:3.6.0
 
-# whois
-jinzeyang/whois:v1.7.0|dh-whois:v1.7.0
-
 # cloudbak
 likeflyme/cloudbak:2.4.0|dh-cloudbak:2.4.0
 
@@ -301,3 +298,6 @@ weishaw/sub2api:0.2.33|dh-sub2api:0.2.33
 # xunlei
 cnk3x/xunlei:v3.20.2|dh-xunlei:v3.20.2
 cnk3x/xunlei:4.0.0-beta|dh-xunlei:4.0.0-beta
+
+# next-whois
+programzmh/next-whois-ui:latest|dh-next-whois:latest

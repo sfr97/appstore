@@ -1,0 +1,39 @@
+additionalProperties:
+  formFields:
+  - default: 3000
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    labelEn: "Web UI Port (3000 in container)"
+    labelZh: "网页端口（容器内 3000）"
+    required: true
+    rule: paramPort
+    type: number
+    label:
+      en: "Web UI Port (3000 in container)"
+      es-es: "Puerto de la interfaz web (3000 en el contenedor)"
+      ja: "Web UI ポート（コンテナ内 3000）"
+      ms: "Port UI Web (3000 dalam kontena)"
+      pt-br: "Porta da interface web (3000 no conteiner)"
+      ru: "Порт веб-интерфейса (3000 в контейнере)"
+      ko: "웹 UI 포트(컨테이너 내 3000)"
+      zh-Hant: "網頁埠（容器內 3000）"
+      zh: "网页端口（容器内 3000）"
+      tr: "Web Arayuz Portu (konteynerde 3000)"
+  - default: "Asia/Shanghai"
+    edit: true
+    envKey: TZ
+    labelEn: "Timezone"
+    labelZh: "时区"
+    required: false
+    type: text
+    label:
+      en: "Timezone"
+      es-es: "Zona horaria"
+      ja: "タイムゾーン"
+      ms: "Zon masa"
+      pt-br: "Fuso horario"
+      ru: "Часовой пояс"
+      ko: "시간대"
+      zh-Hant: "時區"
+      zh: "时区"
+      tr: "Saat dilimi"

@@ -1,0 +1,34 @@
+name: Next Whois
+tags:
+  - "实用工具"
+  - "开发工具"
+title: "Next Whois 域名查询"
+description: "面向域名、IPv4/IPv6、ASN 与 CIDR 的现代化 WHOIS/RDAP 查询界面：RDAP 优先、WHOIS 兜底，结果按块展示并保留原始响应，支持历史记录、深浅色主题、多语言和开放 API。"
+additionalProperties:
+  key: next-whois
+  name: Next Whois
+  tags:
+    - Tool
+  shortDescZh: "好看的 WHOIS/RDAP 查询界面：域名、IPv4/IPv6、ASN、CIDR"
+  shortDescEn: "Modern WHOIS/RDAP lookup UI for domains, IPv4/IPv6, ASN and CIDR"
+  description:
+    en: "A modern WHOIS/RDAP lookup interface for domains, IPv4/IPv6 addresses, ASNs and CIDR blocks. RDAP is tried first with a WHOIS fallback, results are grouped with the raw upstream body kept in a collapsible section, and the UI adds local history, keyboard shortcuts, dark/light themes, eight languages and an open /api/lookup endpoint."
+    es-es: "Interfaz moderna de consulta WHOIS/RDAP para dominios, direcciones IPv4/IPv6, ASN y bloques CIDR. Se intenta RDAP primero con WHOIS como respaldo, los resultados se agrupan y conservan la respuesta original, con historial local, atajos de teclado, temas claro/oscuro, ocho idiomas y un endpoint /api/lookup."
+    ja: "ドメイン、IPv4/IPv6 アドレス、ASN、CIDR ブロックに対応したモダンな WHOIS/RDAP 照会 UI です。RDAP を優先し WHOIS にフォールバック、結果は項目ごとに整理して元の応答も保持し、ローカル履歴、キーボードショートカット、ダーク/ライトテーマ、8 言語、公開 /api/lookup を備えます。"
+    ms: "Antara muka pertanyaan WHOIS/RDAP moden untuk domain, alamat IPv4/IPv6, ASN dan blok CIDR. RDAP dicuba dahulu dengan WHOIS sebagai sandaran, hasil dikumpulkan bersama respons asal, disertai sejarah setempat, pintasan papan kekunci, tema gelap/cerah, lapan bahasa dan titik akhir /api/lookup terbuka."
+    pt-br: "Interface moderna de consulta WHOIS/RDAP para dominios, enderecos IPv4/IPv6, ASNs e blocos CIDR. O RDAP e tentado primeiro com WHOIS como alternativa, os resultados sao agrupados e mantem a resposta original, com historico local, atalhos de teclado, temas claro/escuro, oito idiomas e o endpoint /api/lookup."
+    ru: "Современный интерфейс запросов WHOIS/RDAP для доменов, адресов IPv4/IPv6, ASN и блоков CIDR. Сначала используется RDAP с откатом на WHOIS, результаты группируются с сохранением исходного ответа, есть локальная история, горячие клавиши, тёмная и светлая темы, восемь языков и открытый endpoint /api/lookup."
+    ko: "도메인, IPv4/IPv6 주소, ASN, CIDR 블록을 지원하는 현대적인 WHOIS/RDAP 조회 UI입니다. RDAP를 먼저 시도하고 WHOIS로 대체하며, 결과를 항목별로 정리해 원본 응답도 함께 보관합니다. 로컬 기록, 키보드 단축키, 다크/라이트 테마, 8개 언어, 공개 /api/lookup을 제공합니다."
+    zh-Hant: "面向網域、IPv4/IPv6、ASN 與 CIDR 的現代化 WHOIS/RDAP 查詢介面：RDAP 優先、WHOIS 兜底，結果分區呈現並保留原始回應，支援歷史記錄、深淺色主題、多語言與開放 API。"
+    zh: "面向域名、IPv4/IPv6、ASN 与 CIDR 的现代化 WHOIS/RDAP 查询界面：RDAP 优先、WHOIS 兜底，结果按块展示并保留原始响应，支持历史记录、深浅色主题、多语言和开放 API。"
+    tr: "Alan adlari, IPv4/IPv6 adresleri, ASN ve CIDR bloklari icin modern WHOIS/RDAP sorgu arayuzu. Once RDAP denenir, WHOIS ile yedeklenir; sonuclar gruplanir ve ham yanit korunur. Yerel gecmis, klavye kisayollari, koyu/acik tema, sekiz dil ve acik /api/lookup ucu sunar."
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+    - arm64
+  recommend: 0
+  website: https://who.zmh.me
+  github: https://github.com/zmh-program/next-whois
+  document: https://who.zmh.me/docs
