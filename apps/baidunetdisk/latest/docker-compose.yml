@@ -5,7 +5,10 @@ services:
     # 已登记到 extra-mirrors.txt，docker-mirror 转存到 ghcr 后可换成南大加速地址：
     #   ghcr.nju.edu.cn/sfr97/dh-baidunetdisk:latest   （国内优先）
     #   ghcr.io/sfr97/dh-baidunetdisk:latest           （南大不通时用这个）
-    image: johngong/baidunetdisk:latest
+    image: ghcr.nju.edu.cn/sfr97/dh-baidunetdisk:latest
+    # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
+    # Swap the line above for the line below if the mirror is unreachable.
+    # image: ghcr.io/sfr97/dh-baidunetdisk:latest
     # Upstream image: johngong/baidunetdisk:latest
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped

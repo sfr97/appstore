@@ -1,7 +1,10 @@
 services:
   whois:
     # 上游镜像，多架构（amd64 / arm64 / arm / 386）
-    image: jinzeyang/whois:v1.7.0
+    image: ghcr.nju.edu.cn/sfr97/dh-whois:v1.7.0
+    # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
+    # Swap the line above for the line below if the mirror is unreachable.
+    # image: ghcr.io/sfr97/dh-whois:v1.7.0
     # Upstream image: jinzeyang/whois:v1.7.0
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped

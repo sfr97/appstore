@@ -1,7 +1,10 @@
 services:
   cloudbak:
     # 上游 GitHub 仓库已停止维护，镜像仍在 Docker Hub 发布
-    image: likeflyme/cloudbak:2.4.0
+    image: ghcr.nju.edu.cn/sfr97/dh-cloudbak:2.4.0
+    # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
+    # Swap the line above for the line below if the mirror is unreachable.
+    # image: ghcr.io/sfr97/dh-cloudbak:2.4.0
     # Upstream image: likeflyme/cloudbak:2.4.0
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped

@@ -1,7 +1,10 @@
 services:
   nginxpulse:
     # 上游镜像，多架构（amd64 / arm64）
-    image: magiccoders/nginxpulse:v1.6.26
+    image: ghcr.nju.edu.cn/sfr97/dh-nginxpulse:v1.6.26
+    # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
+    # Swap the line above for the line below if the mirror is unreachable.
+    # image: ghcr.io/sfr97/dh-nginxpulse:v1.6.26
     # Upstream image: magiccoders/nginxpulse:v1.6.26
     container_name: ${CONTAINER_NAME}
     restart: unless-stopped
