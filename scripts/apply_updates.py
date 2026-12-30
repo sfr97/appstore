@@ -214,6 +214,8 @@ def main() -> int:
     ap.add_argument("--apps", default="apps")
     ap.add_argument("--updates", default="updates.json")
     ap.add_argument("--only", action="append", default=None)
+    ap.add_argument("--candidates", default=None,
+                    help="只处理此候选清单里列出的应用（镜像已就绪的子集）")
     ap.add_argument("--keep", type=int, default=KEEP_VERSIONS,
                     help="number of numbered version dirs to keep per app (default 15)")
     args = ap.parse_args()
@@ -221,12 +223,17 @@ def main() -> int:
     apps_root = Path(args.apps)
     updates = json.loads(Path(args.updates).read_text(encoding="utf-8"))
     applied = []
+    allowed = None
+    if args.candidates:
+        allowed = {x["app"] for x in json.loads(Path(args.candidates).read_text(encoding="utf-8"))}
 
     for u in updates:
         if u.get("status") != "update":
             continue
         key = u["app"]
         if args.only and key not in args.only:
+            continue
+        if allowed is not None and key not in allowed:
             continue
         new_tag = u["next_tag"]
         new_dir_name = new_tag.lstrip("v") if new_tag.startswith("v") else new_tag

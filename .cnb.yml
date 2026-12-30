@@ -26,7 +26,11 @@ main:
             - |
               COUNT=$(python3 -c "import json;print(len(json.load(open('candidates.json'))))")
               echo "candidates=$COUNT"
-              if [ "$COUNT" = "0" ]; then echo "无新版本，正常结束"; exit 78; fi
+              if [ "$COUNT" = "0" ]; then
+                echo "无新版本，本轮跳过更新（视为成功）"
+                python3 -c "import json;json.dump([],open('candidates.json','w'));json.dump([],open('updates.json','w'))"
+                exit 0
+              fi
 
         # 硬门禁：应用只「声明」镜像地址，不保证镜像真的转存好了。
         # 镜像没就绪就把 compose 指到新 tag，用户装上会拉取失败。
@@ -38,13 +42,17 @@ main:
             - |
               READY=$(python3 -c "import json;print(len(json.load(open('candidates.json'))))")
               echo "mirror-ready=$READY"
-              if [ "$READY" = "0" ]; then echo "镜像尚未转存完成，本轮不更新应用"; exit 78; fi
+              if [ "$READY" = "0" ]; then
+                echo "镜像尚未转存完成，本轮不更新应用（视为成功）"
+                python3 -c "import json;json.dump([],open('candidates.json','w'));json.dump([],open('updates.json','w'))"
+                exit 0
+              fi
 
         - name: 生成新版本目录并清理旧版（每应用保留3个）
           image: python:3.12-slim
           script:
             - apt-get update -qq && apt-get install -y -qq --no-install-recommends git >/dev/null 2>&1
-            - python3 scripts/apply_updates.py --apps apps --updates updates.json --keep 3
+            - python3 scripts/apply_updates.py --apps apps --updates updates.json --candidates candidates.json --keep 3
 
         - name: 校验改动包结构
           image: python:3.12-slim
@@ -120,7 +128,7 @@ main:
             - |
               C=$(python3 -c "import json;print(len(json.load(open('candidates.json'))))")
               echo "candidates=$C"
-              if [ "$C" = "0" ]; then echo "无新版本，正常结束"; exit 78; fi
+              if [ "$C" = "0" ]; then echo "无新版本，本轮跳过预取（视为成功）"; exit 0; fi
 
         - name: 预取镜像行并重生成清单
           image: python:3.12-slim
