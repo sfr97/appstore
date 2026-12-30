@@ -8,11 +8,17 @@
 # alist
 xhofe/alist:v3.70.0|dh-alist:v3.70.0
 
+# baidunetdisk
+johngong/baidunetdisk:latest|dh-baidunetdisk:latest
+
 # beszel
 henrygd/beszel:0.21.2|dh-beszel:0.21.2
 
 # bitwarden
 vaultwarden/server:1.38.0-alpine|dh-vaultwarden:1.38.0-alpine
+
+# cloudbak
+likeflyme/cloudbak:2.4.0|dh-cloudbak:2.4.0
 
 # copaw
 agentscope/qwenpaw:v2.3.1|dh-qwenpaw:v2.3.1
@@ -27,9 +33,9 @@ dqzboy/hubcmd-ui:v5.1.9|dh-hubcmd-ui:v5.1.9
 dqzboy/registry:v5.1.9|dh-registry:v5.1.9
 
 # dozzle
+amir20/dozzle:v11.6.6|dh-dozzle:v11.6.6
 amir20/dozzle:v11.6.3|dh-dozzle:v11.6.3
 amir20/dozzle:v11.6.5|dh-dozzle:v11.6.5
-amir20/dozzle:v11.6.6|dh-dozzle:v11.6.6
 
 # fastnet
 linkease/fastnet:0.8.10|dh-fastnet:0.8.10
@@ -40,6 +46,9 @@ wjqserver/ghproxy:4.3.2|dh-ghproxy:4.3.2
 wjqserver/ghproxy:4.3.3|dh-ghproxy:4.3.3
 wjqserver/ghproxy:4.3.4|dh-ghproxy:4.3.4
 
+# iptv-api
+guovern/iptv-api:3.1.0|dh-iptv-api:3.1.0
+
 # komari
 ghcr.io/komari-monitor/komari:1.7.0|dh-komari:1.7.0
 
@@ -47,38 +56,44 @@ ghcr.io/komari-monitor/komari:1.7.0|dh-komari:1.7.0
 ponphil/litepan:v1.0.0|dh-litepan:v1.0.0
 ponphil/litepan:beta|dh-litepan:beta
 
+# mediago
+caorushizi/mediago:3.6.0|dh-mediago:3.6.0
+
 # memcached
 memcached:1.6.22-alpine3.18|dh-memcached:1.6.22-alpine3.18
 memcached:1.6.47-alpine3.25|dh-memcached:1.6.47-alpine3.25
 
 # mongodb
-mongo:7.0.50|dh-mongodb:7.0.50
-mongo:8.0.4|dh-mongodb:8.0.4
 mongo:8.3.18|dh-mongodb:8.3.18
+mongo:8.0.4|dh-mongodb:8.0.4
+mongo:7.0.50|dh-mongodb:7.0.50
 
 # myip
-jason5ng32/myip:v8.2.0|dh-myip:v8.2.0
 jason5ng32/myip:v8.3.0|dh-myip:v8.3.0
 jason5ng32/myip:v8.4.0|dh-myip:v8.4.0
+jason5ng32/myip:v8.2.0|dh-myip:v8.2.0
 
 # mysql
+mysql:9.7.4|dh-mysql:9.7.4
 mysql:26.10.0|dh-mysql:26.10.0
 mysql:8.0.46|dh-mysql:8.0.46
 mysql:8.4.13|dh-mysql:8.4.13
-mysql:9.7.4|dh-mysql:9.7.4
 
 # new-api
 calciumion/new-api:v1.0.0-rc.49|dh-new-api:v1.0.0-rc.49
-calciumion/new-api:v1.0.0-rc.50|dh-new-api:v1.0.0-rc.50
-calciumion/new-api:v1.0.0-rc.51|dh-new-api:v1.0.0-rc.51
-calciumion/new-api:v1.0.0-rc.52|dh-new-api:v1.0.0-rc.52
 calciumion/new-api:v1.0.0-rc.53|dh-new-api:v1.0.0-rc.53
+calciumion/new-api:v1.0.0-rc.51|dh-new-api:v1.0.0-rc.51
+calciumion/new-api:v1.0.0-rc.50|dh-new-api:v1.0.0-rc.50
+calciumion/new-api:v1.0.0-rc.52|dh-new-api:v1.0.0-rc.52
 calciumion/new-api:latest|dh-new-api:latest
 
+# nginxpulse
+magiccoders/nginxpulse:v1.6.26|dh-nginxpulse:v1.6.26
+
 # oneimg
+onexru/oneimg-oneimg:4.0.5|dh-oneimg-oneimg:4.0.5
 onexru/oneimg-oneimg:4.0.3|dh-oneimg-oneimg:4.0.3
 onexru/oneimg-oneimg:4.0.4|dh-oneimg-oneimg:4.0.4
-onexru/oneimg-oneimg:4.0.5|dh-oneimg-oneimg:4.0.5
 
 # openlist
 openlistteam/openlist:latest|dh-openlist:latest
@@ -88,26 +103,26 @@ phpmyadmin:5.2.3|dh-phpmyadmin:5.2.3
 
 # pixhelf
 eureka6688/pixhelf:0.3.6|dh-pixhelf:0.3.6
-eureka6688/pixhelf:0.4.0|dh-pixhelf:0.4.0
 eureka6688/pixhelf:0.4.1|dh-pixhelf:0.4.1
+eureka6688/pixhelf:0.4.0|dh-pixhelf:0.4.0
 
 # postgres
-postgres:18.6-alpine|dh-postgres:18.6-alpine
 postgres:18.7-alpine|dh-postgres:18.7-alpine
 postgres:19.0-alpine|dh-postgres:19.0-alpine
+postgres:18.6-alpine|dh-postgres:18.6-alpine
 
 # qinglong
 whyour/qinglong:2.25.0-debian|dh-qinglong:2.25.0-debian
 
 # radar
 zichuanlan/freebie-radar:v1.11.0|dh-freebie-radar:v1.11.0
-zichuanlan/freebie-radar:v1.15.0|dh-freebie-radar:v1.15.0
 zichuanlan/freebie-radar:v1.16.0|dh-freebie-radar:v1.16.0
+zichuanlan/freebie-radar:v1.15.0|dh-freebie-radar:v1.15.0
 
 # redis
 redis:6.2.24|dh-redis:6.2.24
-redis:7.4.12|dh-redis:7.4.12
 redis:8.12.2|dh-redis:8.12.2
+redis:7.4.12|dh-redis:7.4.12
 
 # rustdesk
 rustdesk/rustdesk-server-s6:1.1.16|dh-rustdesk-server-s6:1.1.16
@@ -127,6 +142,21 @@ ghcr.io/umami-software/umami:3.5.1|dh-umami:3.5.1
 
 # uptime-kuma
 louislam/uptime-kuma:2.5.13|dh-uptime-kuma:2.5.13
+
+# whois
+jinzeyang/whois:v1.7.0|dh-whois:v1.7.0
+
+# mediago
+
+# whois
+
+# cloudbak
+
+# iptv-api
+
+# nginxpulse
+
+# baidunetdisk
 
 # alist
 xhofe/alist:v3.69.0|dh-alist:v3.69.0
@@ -369,3 +399,18 @@ vaultwarden/server:1.36.0|dh-vaultwarden:1.36.0
 vaultwarden/server:1.35.8|dh-vaultwarden:1.35.8
 
 # new-api
+
+# prefetch (应用新版本发布前预转存)
+henrygd/beszel:0.22.0|dh-beszel:0.22.0
+logvar/danmu-api:1.23.0|dh-danmu-api:1.23.0
+amir20/dozzle:v11.6.7|dh-dozzle:v11.6.7
+ghcr.io/komari-monitor/komari:1.7.1|dh-komari:1.7.1
+ponphil/litepan:v1.1.0|dh-litepan:v1.1.0
+onexru/oneimg-oneimg:4.0.8|dh-oneimg-oneimg:4.0.8
+openlistteam/openlist:v4.2.10-aria2|dh-openlist:v4.2.10-aria2
+zichuanlan/freebie-radar:v1.17.0|dh-freebie-radar:v1.17.0
+weishaw/sub2api:0.2.33|dh-sub2api:0.2.33
+
+# xunlei
+cnk3x/xunlei:v3.20.2|dh-xunlei:v3.20.2
+cnk3x/xunlei:4.0.0-beta|dh-xunlei:4.0.0-beta

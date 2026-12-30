@@ -286,3 +286,18 @@ calciumion/new-api:v1.0.0-rc.51|dh-new-api:v1.0.0-rc.51
 calciumion/new-api:v1.0.0-rc.50|dh-new-api:v1.0.0-rc.50
 calciumion/new-api:v1.0.0-rc.49|dh-new-api:v1.0.0-rc.49
 calciumion/new-api:latest|dh-new-api:latest
+
+# prefetch (应用新版本发布前预转存)
+henrygd/beszel:0.22.0|dh-beszel:0.22.0
+logvar/danmu-api:1.23.0|dh-danmu-api:1.23.0
+amir20/dozzle:v11.6.7|dh-dozzle:v11.6.7
+ghcr.io/komari-monitor/komari:1.7.1|dh-komari:1.7.1
+ponphil/litepan:v1.1.0|dh-litepan:v1.1.0
+onexru/oneimg-oneimg:4.0.8|dh-oneimg-oneimg:4.0.8
+openlistteam/openlist:v4.2.10-aria2|dh-openlist:v4.2.10-aria2
+zichuanlan/freebie-radar:v1.17.0|dh-freebie-radar:v1.17.0
+weishaw/sub2api:0.2.33|dh-sub2api:0.2.33
+
+# xunlei
+cnk3x/xunlei:v3.20.2|dh-xunlei:v3.20.2
+cnk3x/xunlei:4.0.0-beta|dh-xunlei:4.0.0-beta
