@@ -1,0 +1,36 @@
+name: 百度网盘
+tags:
+  - "实用工具"
+  - "云存储"
+  - "下载工具"
+title: "百度网盘（网页版）"
+description: "百度网盘网页版容器：通过浏览器里的 VNC 桌面运行百度网盘客户端，登录账号后可直接下载、上传、管理云盘文件，下载文件保存到宿主机目录。"
+additionalProperties:
+  key: baidunetdisk
+  name: 百度网盘
+  tags:
+    - Tool
+    - Storage
+  shortDescZh: "浏览器里的百度网盘客户端（VNC 桌面，下载文件落宿主机目录）"
+  shortDescEn: "Baidu Netdisk client in the browser via a VNC desktop"
+  description:
+    en: "Baidu Netdisk in the browser: the Baidu Netdisk client runs in a VNC desktop inside the container, so you can sign in and download, upload or manage cloud files from a web page; downloads are saved to a host folder."
+    es-es: "Baidu Netdisk en el navegador: el cliente se ejecuta en un escritorio VNC dentro del contenedor, de modo que puedes iniciar sesion y descargar, subir o gestionar archivos desde la web."
+    ja: "ブラウザで使う Baidu Netdisk。コンテナ内の VNC デスクトップで百度網盤クライアントを動かし、ログイン後にダウンロード・アップロード・クラウド管理ができます。"
+    ms: "Baidu Netdisk dalam pelayar: klien berjalan pada desktop VNC di dalam kontena, jadi anda boleh log masuk dan memuat turun, memuat naik atau mengurus fail awan."
+    pt-br: "Baidu Netdisk no navegador: o cliente roda em um desktop VNC dentro do container, permitindo entrar na conta e baixar, enviar ou gerenciar arquivos."
+    ru: "Baidu Netdisk в браузере: клиент работает в VNC-десктопе внутри контейнера, поэтому можно войти в аккаунт и скачивать, загружать и управлять облачными файлами."
+    ko: "브라우저에서 사용하는 바이두 왕판. 컨테이너 내부 VNC 데스크톱에서 클라이언트를 실행해 로그인 후 다운로드, 업로드, 클라우드 파일 관리를 할 수 있습니다."
+    zh-Hant: "百度網盤網頁版容器：透過瀏覽器內的 VNC 桌面執行百度網盤用戶端，登入帳號後可直接下載、上傳、管理雲端檔案，下載檔案儲存到主機目錄。"
+    zh: "百度网盘网页版容器：通过浏览器里的 VNC 桌面运行百度网盘客户端，登录账号后可直接下载、上传、管理云盘文件，下载文件保存到宿主机目录。"
+    tr: "Tarayicida Baidu Netdisk: istemci konteyner icindeki VNC masaustunde calisir; oturum acip indirebilir, yukleyebilir ve bulut dosyalarini yonetebilirsiniz."
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+    - arm64
+  recommend: 0
+  website: https://github.com/gshang2017/docker
+  github: https://github.com/gshang2017/docker
+  document: https://github.com/gshang2017/docker/tree/master/baidunetdisk

@@ -1,0 +1,40 @@
+services:
+  baidunetdisk:
+    # 上游镜像发布在 Docker Hub 的 johngong/baidunetdisk，latest 是多架构：
+    # amd64 里是百度网盘 8.11.2，arm64 里是 4.17.7。
+    # 已登记到 extra-mirrors.txt，docker-mirror 转存到 ghcr 后可换成南大加速地址：
+    #   ghcr.nju.edu.cn/sfr97/dh-baidunetdisk:latest   （国内优先）
+    #   ghcr.io/sfr97/dh-baidunetdisk:latest           （南大不通时用这个）
+    image: johngong/baidunetdisk:latest
+    # Upstream image: johngong/baidunetdisk:latest
+    container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
+    networks:
+      - 1panel-network
+    ports:
+      # 5800 是浏览器访问的 noVNC 端口，5900 是给 VNC 客户端用的
+      - "${PANEL_APP_PORT_HTTP}:5800"
+      - "${PANEL_APP_PORT_VNC}:5900"
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      # 留空则不校验密码，建议设一个
+      VNC_PASSWORD: "${VNC_PASSWORD:-}"
+      # 以这个 uid/gid 运行，下载文件的属主就是它；和宿主机目录属主不一致会写不进去
+      USER_ID: "${USER_ID:-1000}"
+      GROUP_ID: "${GROUP_ID:-1000}"
+      # 网页界面语言：zh_Hans / en
+      NOVNC_LANGUAGE: "${NOVNC_LANGUAGE:-zh_Hans}"
+      # 出现 render-process-gone 之类崩溃时可以试着关掉硬件加速
+      ENABLE_DISABLE_GPU: "${ENABLE_DISABLE_GPU:-false}"
+    volumes:
+      # 配置、登录状态，以及下载目录都挂在 /config 下
+      - ./config:/config
+      # 下载的文件落这里（容器内路径固定为 /config/baidunetdiskdownload）
+      - ./downloads:/config/baidunetdiskdownload
+    # 百度网盘是 Electron 程序，共享内存太小会白屏或崩溃
+    shm_size: "256mb"
+    labels:
+      createdBy: "Apps"
+networks:
+  1panel-network:
+    external: true

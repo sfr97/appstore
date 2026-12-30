@@ -437,6 +437,13 @@ compose 里通常已带一行注释的国内镜像兜底（`ghcr.nju.edu.cn/...`
 | Cloudreve 云盘 | `cloudreve-new` | 4.34.0 | 自建镜像 sfr97/Cloudreve-New |
 | Docker Proxy 镜像加速 | `docker-proxy` | 5.1.9 | 多仓库镜像加速 + HubCMD 管理面板（双服务） |
 | magpie AI 编程网关 | `magpie` | 0.1.7195 | 多个 AI 套餐汇成一个网关，给 Claude Code / Codex 等换模型（双端口） |
+| 云朵备份 | `cloudbak` | 2.4.0 | 微信聊天记录自建备份，浏览器查看（上游已停止维护） |
+| IPTV API 直播源 | `iptv-api` | 3.1.0 | 自动采集测速筛选直播源，生成 m3u/txt 播放列表 |
+| NginxPulse 日志分析 | `nginxpulse` | 1.6.26 | Nginx 访问日志分析：PV/UV、地区、爬虫、慢请求 |
+| MediaGo 视频下载 | `mediago` | 3.6.0 | 浏览器里的视频下载面板（yt-dlp 上千站点 + m3u8 嗅探 + 下载后转码） |
+| Whois 查询 API | `whois` | 1.7.0 | WHOIS/RDAP 查询服务，域名 / IP / ASN 返回结构化 JSON |
+| 百度网盘 | `baidunetdisk` | latest | 浏览器里的百度网盘客户端（VNC 桌面，下载落宿主机目录） |
+| 迅雷 | `xunlei` | 3.20.2 / 4.0.0-beta | 远程迅雷下载，网页或用迅雷客户端接管 |
 | 其他 | `3x-ui` `danmu-api` `fluxdown` `ghproxy` `hubproxy` `lite` `litepan` `oneimg` `pansou` `taosync` `tyopen` | 见各自目录 | — |
 
 > 表中的「版本」是撰写时的最新版本。仓库每周一 05:30 自动同步上游新版本，

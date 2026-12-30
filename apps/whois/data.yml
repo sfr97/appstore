@@ -1,0 +1,34 @@
+name: Whois 查询
+tags:
+  - "实用工具"
+  - "开发工具"
+title: "Whois 域名查询 API"
+description: "WHOIS / RDAP 查询服务：一个 GET 请求就能拿到域名、IPv4/v6 地址或 ASN 的注册信息，自带缓存、并发限制、API 密钥与批量查询，返回结构化 JSON。"
+additionalProperties:
+  key: whois
+  name: Whois 查询
+  tags:
+    - Tool
+  shortDescZh: "WHOIS/RDAP 查询 API：域名、IP、ASN 一个 URL 出结果"
+  shortDescEn: "WHOIS/RDAP lookup API for domains, IPs and ASNs"
+  description:
+    en: "WHOIS / RDAP lookup service: one GET request returns registration data for a domain, an IPv4/v6 address or an ASN, with built-in caching, concurrency limits, API keys and batch queries, all as structured JSON."
+    es-es: "Servicio de consulta WHOIS / RDAP: una peticion GET devuelve los datos de registro de un dominio, una IP o un ASN, con cache, limites de concurrencia, claves de API y consultas por lote en JSON."
+    ja: "WHOIS / RDAP 照会サービス。GET リクエスト 1 回でドメイン、IPv4/v6 アドレス、ASN の登録情報を取得でき、キャッシュ、同時実行制限、API キー、一括照会を備え、JSON で返します。"
+    ms: "Perkhidmatan pertanyaan WHOIS / RDAP: satu permintaan GET memulangkan maklumat pendaftaran domain, alamat IPv4/v6 atau ASN, dengan cache, had serentak, kunci API dan pertanyaan pukal dalam JSON."
+    pt-br: "Servico de consulta WHOIS / RDAP: uma requisicao GET retorna os dados de registro de um dominio, endereco IPv4/v6 ou ASN, com cache, limites de concorrencia, chaves de API e consultas em lote em JSON."
+    ru: "Сервис запросов WHOIS / RDAP: один GET-запрос возвращает регистрационные данные домена, адреса IPv4/v6 или ASN, со встроенным кешем, ограничением параллельных запросов, API-ключами и пакетными запросами в JSON."
+    ko: "WHOIS / RDAP 조회 서비스. GET 요청 한 번으로 도메인, IPv4/v6 주소, ASN의 등록 정보를 구조화된 JSON으로 받을 수 있고 캐시, 동시성 제한, API 키, 일괄 조회를 지원합니다."
+    zh-Hant: "WHOIS / RDAP 查詢服務：一個 GET 請求就能取得網域、IPv4/v6 位址或 ASN 的註冊資訊，內建快取、併發限制、API 金鑰與批次查詢，回傳結構化 JSON。"
+    zh: "WHOIS / RDAP 查询服务：一个 GET 请求就能拿到域名、IPv4/v6 地址或 ASN 的注册信息，自带缓存、并发限制、API 密钥与批量查询，返回结构化 JSON。"
+    tr: "WHOIS / RDAP sorgu servisi: tek bir GET istegiyle alan adi, IPv4/v6 adresi veya ASN kayit bilgisini yapili JSON olarak dondurur; onbellek, eszamanli limit, API anahtari ve toplu sorgu destekler."
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+    - arm64
+  recommend: 0
+  website: https://whois.ddnsip.cn
+  github: https://github.com/KincaidYang/whois
+  document: https://github.com/KincaidYang/whois#readme

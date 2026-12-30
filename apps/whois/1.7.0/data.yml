@@ -1,0 +1,147 @@
+additionalProperties:
+  formFields:
+  - default: "Asia/Shanghai"
+    edit: true
+    envKey: TZ
+    labelEn: "Timezone"
+    labelZh: "时区"
+    required: "false"
+    type: text
+    label:
+      en: "Timezone"
+      es-es: "Timezone"
+      ja: "Timezone"
+      ms: "Timezone"
+      pt-br: "Timezone"
+      ru: "Timezone"
+      ko: "Timezone"
+      zh-Hant: "時區"
+      zh: "时区"
+      tr: "Timezone"
+  - default: 8043
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    labelEn: "Service Port"
+    labelZh: "服务端口"
+    required: true
+    rule: paramPort
+    type: number
+    label:
+      en: "Service Port"
+      es-es: "Service Port"
+      ja: "Service Port"
+      ms: "Service Port"
+      pt-br: "Service Port"
+      ru: "Service Port"
+      ko: "Service Port"
+      zh-Hant: "服务端口"
+      zh: "服务端口"
+      tr: "Service Port"
+  - default: "info"
+    edit: true
+    envKey: WHOIS_LOG_LEVEL
+    labelEn: "Log level"
+    labelZh: "日志级别"
+    required: false
+    type: text
+    label:
+      en: "Log level"
+      es-es: "Log level"
+      ja: "Log level"
+      ms: "Log level"
+      pt-br: "Log level"
+      ru: "Log level"
+      ko: "Log level"
+      zh-Hant: "日志级别"
+      zh: "日志级别"
+      tr: "Log level"
+  - default: 60
+    edit: true
+    envKey: WHOIS_RATE_LIMIT
+    labelEn: "Max concurrent requests"
+    labelZh: "最大并发请求"
+    required: false
+    type: number
+    label:
+      en: "Max concurrent requests"
+      es-es: "Max concurrent requests"
+      ja: "Max concurrent requests"
+      ms: "Max concurrent requests"
+      pt-br: "Max concurrent requests"
+      ru: "Max concurrent requests"
+      ko: "Max concurrent requests"
+      zh-Hant: "最大并发请求"
+      zh: "最大并发请求"
+      tr: "Max concurrent requests"
+  - default: ""
+    edit: true
+    envKey: WHOIS_REDIS_ADDR
+    labelEn: "Redis address"
+    labelZh: "Redis 地址"
+    required: false
+    type: text
+    label:
+      en: "Redis address"
+      es-es: "Redis address"
+      ja: "Redis address"
+      ms: "Redis address"
+      pt-br: "Redis address"
+      ru: "Redis address"
+      ko: "Redis address"
+      zh-Hant: "Redis 地址"
+      zh: "Redis 地址"
+      tr: "Redis address"
+  - default: ""
+    edit: true
+    envKey: WHOIS_AUTH_KEYS
+    labelEn: "API keys"
+    labelZh: "API 密钥"
+    required: false
+    type: text
+    label:
+      en: "API keys"
+      es-es: "API keys"
+      ja: "API keys"
+      ms: "API keys"
+      pt-br: "API keys"
+      ru: "API keys"
+      ko: "API keys"
+      zh-Hant: "API 密钥"
+      zh: "API 密钥"
+      tr: "API keys"
+  - default: 86400
+    edit: true
+    envKey: WHOIS_BOOTSTRAP_INTERVAL
+    labelEn: "RDAP refresh interval"
+    labelZh: "RDAP 列表刷新(秒)"
+    required: false
+    type: number
+    label:
+      en: "RDAP refresh interval"
+      es-es: "RDAP refresh interval"
+      ja: "RDAP refresh interval"
+      ms: "RDAP refresh interval"
+      pt-br: "RDAP refresh interval"
+      ru: "RDAP refresh interval"
+      ko: "RDAP refresh interval"
+      zh-Hant: "RDAP 列表刷新(秒)"
+      zh: "RDAP 列表刷新(秒)"
+      tr: "RDAP refresh interval"
+  - default: "false"
+    edit: true
+    envKey: WHOIS_BATCH_ENABLED
+    labelEn: "Enable batch endpoint"
+    labelZh: "开启批量查询"
+    required: false
+    type: text
+    label:
+      en: "Enable batch endpoint"
+      es-es: "Enable batch endpoint"
+      ja: "Enable batch endpoint"
+      ms: "Enable batch endpoint"
+      pt-br: "Enable batch endpoint"
+      ru: "Enable batch endpoint"
+      ko: "Enable batch endpoint"
+      zh-Hant: "开启批量查询"
+      zh: "开启批量查询"
+      tr: "Enable batch endpoint"

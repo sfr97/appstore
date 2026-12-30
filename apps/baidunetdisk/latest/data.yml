@@ -1,0 +1,148 @@
+additionalProperties:
+  formFields:
+  - default: 5800
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    labelEn: "Web UI Port"
+    labelZh: "网页端口"
+    required: true
+    rule: paramPort
+    type: number
+    label:
+      en: "Web UI Port"
+      es-es: "Web UI Port"
+      ja: "Web UI Port"
+      ms: "Web UI Port"
+      pt-br: "Web UI Port"
+      ru: "Web UI Port"
+      ko: "Web UI Port"
+      zh-Hant: "网页端口"
+      zh: "网页端口"
+      tr: "Web UI Port"
+  - default: 5900
+    edit: true
+    envKey: PANEL_APP_PORT_VNC
+    labelEn: "VNC Port"
+    labelZh: "VNC 端口"
+    required: true
+    rule: paramPort
+    type: number
+    label:
+      en: "VNC Port"
+      es-es: "VNC Port"
+      ja: "VNC Port"
+      ms: "VNC Port"
+      pt-br: "VNC Port"
+      ru: "VNC Port"
+      ko: "VNC Port"
+      zh-Hant: "VNC 端口"
+      zh: "VNC 端口"
+      tr: "VNC Port"
+  - default: ""
+    edit: true
+    envKey: VNC_PASSWORD
+    labelEn: "VNC password"
+    labelZh: "VNC 密码"
+    required: false
+    type: text
+    label:
+      en: "VNC password"
+      es-es: "VNC password"
+      ja: "VNC password"
+      ms: "VNC password"
+      pt-br: "VNC password"
+      ru: "VNC password"
+      ko: "VNC password"
+      zh-Hant: "VNC 密码"
+      zh: "VNC 密码"
+      tr: "VNC password"
+  - default: 1000
+    edit: true
+    envKey: USER_ID
+    labelEn: "Run as UID"
+    labelZh: "运行用户 ID"
+    required: true
+    type: number
+    label:
+      en: "Run as UID"
+      es-es: "Run as UID"
+      ja: "Run as UID"
+      ms: "Run as UID"
+      pt-br: "Run as UID"
+      ru: "Run as UID"
+      ko: "Run as UID"
+      zh-Hant: "运行用户 ID"
+      zh: "运行用户 ID"
+      tr: "Run as UID"
+  - default: 1000
+    edit: true
+    envKey: GROUP_ID
+    labelEn: "Run as GID"
+    labelZh: "运行用户组 ID"
+    required: true
+    type: number
+    label:
+      en: "Run as GID"
+      es-es: "Run as GID"
+      ja: "Run as GID"
+      ms: "Run as GID"
+      pt-br: "Run as GID"
+      ru: "Run as GID"
+      ko: "Run as GID"
+      zh-Hant: "运行用户组 ID"
+      zh: "运行用户组 ID"
+      tr: "Run as GID"
+  - default: "zh_Hans"
+    edit: true
+    envKey: NOVNC_LANGUAGE
+    labelEn: "noVNC language"
+    labelZh: "网页语言"
+    required: false
+    type: text
+    label:
+      en: "noVNC language"
+      es-es: "noVNC language"
+      ja: "noVNC language"
+      ms: "noVNC language"
+      pt-br: "noVNC language"
+      ru: "noVNC language"
+      ko: "noVNC language"
+      zh-Hant: "网页语言"
+      zh: "网页语言"
+      tr: "noVNC language"
+  - default: "false"
+    edit: true
+    envKey: ENABLE_DISABLE_GPU
+    labelEn: "Disable GPU acceleration"
+    labelZh: "关闭硬件加速"
+    required: false
+    type: text
+    label:
+      en: "Disable GPU acceleration"
+      es-es: "Disable GPU acceleration"
+      ja: "Disable GPU acceleration"
+      ms: "Disable GPU acceleration"
+      pt-br: "Disable GPU acceleration"
+      ru: "Disable GPU acceleration"
+      ko: "Disable GPU acceleration"
+      zh-Hant: "关闭硬件加速"
+      zh: "关闭硬件加速"
+      tr: "Disable GPU acceleration"
+  - default: "Asia/Shanghai"
+    edit: true
+    envKey: TZ
+    labelEn: "Timezone"
+    labelZh: "时区"
+    required: false
+    type: text
+    label:
+      en: "Timezone"
+      es-es: "Timezone"
+      ja: "Timezone"
+      ms: "Timezone"
+      pt-br: "Timezone"
+      ru: "Timezone"
+      ko: "Timezone"
+      zh-Hant: "时区"
+      zh: "时区"
+      tr: "Timezone"

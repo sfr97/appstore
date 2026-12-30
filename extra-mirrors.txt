@@ -4,6 +4,24 @@
 # 格式：源镜像 | 目标镜像（ghcr.io/sfr97/ 之后的部分）
 
 
+# mediago
+caorushizi/mediago:3.6.0|dh-mediago:3.6.0
+
+# whois
+jinzeyang/whois:v1.7.0|dh-whois:v1.7.0
+
+# cloudbak
+likeflyme/cloudbak:2.4.0|dh-cloudbak:2.4.0
+
+# iptv-api
+guovern/iptv-api:3.1.0|dh-iptv-api:3.1.0
+
+# nginxpulse
+magiccoders/nginxpulse:v1.6.26|dh-nginxpulse:v1.6.26
+
+# baidunetdisk
+johngong/baidunetdisk:latest|dh-baidunetdisk:latest
+
 # alist
 xhofe/alist:v3.70.0|dh-alist:v3.70.0
 xhofe/alist:v3.69.0|dh-alist:v3.69.0

@@ -1,0 +1,20 @@
+services:
+  mediago:
+    # 上游镜像，多架构（amd64 / arm64）
+    image: caorushizi/mediago:3.6.0
+    # Upstream image: caorushizi/mediago:3.6.0
+    container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
+    networks:
+      - 1panel-network
+    ports:
+      # 容器内固定 8899，不能改；只映射出来
+      - "${PANEL_APP_PORT_HTTP}:8899"
+    volumes:
+      # 配置、初始化码、下载的文件都在 /app/mediago 下，挂一个目录就够
+      - ./mediago:/app/mediago
+    labels:
+      createdBy: "Apps"
+networks:
+  1panel-network:
+    external: true

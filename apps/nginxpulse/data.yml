@@ -1,0 +1,34 @@
+name: NginxPulse 日志分析
+tags:
+  - "实用工具"
+  - "运维监控"
+title: "NginxPulse 站点日志分析"
+description: "读 Nginx 访问日志做站点统计：PV/UV、来源、地区、爬虫、慢请求、状态码分布都有，按小时和按天出报表，自带 PostgreSQL，装好直连日志目录就能看。"
+additionalProperties:
+  key: nginxpulse
+  name: NginxPulse 日志分析
+  tags:
+    - Tool
+  shortDescZh: "读 Nginx 日志出站点统计（PV/UV、地区、爬虫、慢请求）"
+  shortDescEn: "Nginx access-log analytics (PV/UV, geo, crawlers, slow requests)"
+  description:
+    en: "Nginx access-log analytics: page views, unique visitors, referrers, geo, crawlers, slow requests and status codes, with hourly and daily reports. Ships PostgreSQL and reads your log directory directly."
+    es-es: "Analitica de logs de Nginx: visitas, visitantes unicos, referentes, geografia, rastreadores, solicitudes lentas y codigos de estado, con informes por hora y por dia. Incluye PostgreSQL."
+    ja: "Nginx アクセスログの分析ツール。PV/UV、参照元、地域、クローラー、遅いリクエスト、ステータスコードを時間別・日別に集計。PostgreSQL 同梱でログディレクトリを指定するだけで使えます。"
+    ms: "Analitik log akses Nginx: PV/UV, perujuk, geo, perangkak, permintaan lambat dan kod status, dengan laporan setiap jam dan harian. PostgreSQL disertakan."
+    pt-br: "Analise de logs de acesso do Nginx: visitas, visitantes unicos, referrers, geo, rastreadores, requisicoes lentas e codigos de status, com relatorios por hora e por dia. Inclui PostgreSQL."
+    ru: "Аналитика логов доступа Nginx: просмотры, уникальные посетители, источники, география, боты, медленные запросы и коды ответов, отчёты по часам и дням. PostgreSQL в комплекте."
+    ko: "Nginx 액세스 로그 분석: PV/UV, 유입 경로, 지역, 크롤러, 느린 요청, 상태 코드를 시간별/일별로 집계합니다. PostgreSQL이 내장되어 로그 디렉터리만 지정하면 됩니다."
+    zh-Hant: "讀取 Nginx 存取日誌做站點統計：PV/UV、來源、地區、爬蟲、慢請求、狀態碼分布都有，按小時與按天出報表，內建 PostgreSQL，裝好直連日誌目錄就能看。"
+    zh: "读 Nginx 访问日志做站点统计：PV/UV、来源、地区、爬虫、慢请求、状态码分布都有，按小时和按天出报表，自带 PostgreSQL，装好直连日志目录就能看。"
+    tr: "Nginx erisim gunlugu analizi: PV/UV, yonlendirenler, cografi dagilim, botlar, yavas istekler ve durum kodlari; saatlik ve gunluk raporlar. PostgreSQL dahil."
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+    - arm64
+  recommend: 0
+  website: https://github.com/likaia/nginxpulse
+  github: https://github.com/likaia/nginxpulse
+  document: https://github.com/likaia/nginxpulse#readme

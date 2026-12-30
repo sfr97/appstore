@@ -1,0 +1,35 @@
+name: IPTV API 直播源
+tags:
+  - "实用工具"
+  - "影音工具"
+title: "IPTV API 直播源更新"
+description: "自动采集、测速、筛选 IPTV 直播源，定时生成可用的 m3u/txt 播放列表，并提供一个网页直接播放和查看结果。"
+additionalProperties:
+  key: iptv-api
+  name: IPTV API 直播源
+  tags:
+    - Tool
+  shortDescZh: "自动更新 IPTV 直播源，生成可用的 m3u/txt 播放列表"
+  shortDescEn: "Auto-updated IPTV playlists (m3u/txt) with speed testing"
+  description:
+    en: "Collects, speed-tests and filters IPTV streams on a schedule, then publishes ready-to-use m3u/txt playlists plus a web page for playback and results."
+    es-es: "Recopila, mide velocidad y filtra fuentes IPTV de forma programada, y publica listas m3u/txt listas para usar con una pagina web de resultados."
+    ja: "IPTV 配信元を自動収集・速度測定・選別し、使える m3u/txt プレイリストを定期的に生成。結果確認と再生ができる Web ページも提供します。"
+    ms: "Mengumpul, uji kelajuan dan menapis sumber IPTV secara berjadual, lalu menghasilkan senarai main m3u/txt sedia guna serta halaman web untuk semakan dan main balik."
+    pt-br: "Coleta, testa velocidade e filtra fontes IPTV periodicamente, publicando listas m3u/txt prontas para uso e uma pagina web de resultados."
+    ru: "Собирает, тестирует по скорости и фильтрует IPTV-источники по расписанию, публикуя готовые плейлисты m3u/txt и веб-страницу с результатами."
+    ko: "IPTV 스트림을 자동 수집, 속도 측정, 선별해 사용 가능한 m3u/txt 재생목록을 주기적으로 생성하고 결과 확인과 재생용 웹 페이지를 제공합니다."
+    zh-Hant: "自動採集、測速、篩選 IPTV 直播源，定時產生可用的 m3u/txt 播放清單，並提供網頁直接播放與查看結果。"
+    zh: "自动采集、测速、筛选 IPTV 直播源，定时生成可用的 m3u/txt 播放列表，并提供一个网页直接播放和查看结果。"
+    tr: "IPTV kaynaklarini otomatik toplar, hiz testi yapar ve filtreler; kullanima hazir m3u/txt oynatma listeleri ile sonuc sayfasi uretir."
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+    - arm64
+    - arm/v7
+  recommend: 0
+  website: https://github.com/Guovin/iptv-api
+  github: https://github.com/Guovin/iptv-api
+  document: https://github.com/Guovin/iptv-api#readme

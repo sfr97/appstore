@@ -1,0 +1,75 @@
+additionalProperties:
+  formFields:
+  - default: 2345
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    labelEn: "Web UI Port"
+    labelZh: "网页端口"
+    required: true
+    rule: paramPort
+    type: number
+    label:
+      en: "Web UI Port"
+      es-es: "Web UI Port"
+      ja: "Web UI Port"
+      ms: "Web UI Port"
+      pt-br: "Web UI Port"
+      ru: "Web UI Port"
+      ko: "Web UI Port"
+      zh-Hant: "网页端口"
+      zh: "网页端口"
+      tr: "Web UI Port"
+  - default: 0
+    edit: true
+    envKey: XL_UID
+    labelEn: "Run as UID"
+    labelZh: "运行用户 ID"
+    required: true
+    type: number
+    label:
+      en: "Run as UID"
+      es-es: "Run as UID"
+      ja: "Run as UID"
+      ms: "Run as UID"
+      pt-br: "Run as UID"
+      ru: "Run as UID"
+      ko: "Run as UID"
+      zh-Hant: "运行用户 ID"
+      zh: "运行用户 ID"
+      tr: "Run as UID"
+  - default: 0
+    edit: true
+    envKey: XL_GID
+    labelEn: "Run as GID"
+    labelZh: "运行用户组 ID"
+    required: true
+    type: number
+    label:
+      en: "Run as GID"
+      es-es: "Run as GID"
+      ja: "Run as GID"
+      ms: "Run as GID"
+      pt-br: "Run as GID"
+      ru: "Run as GID"
+      ko: "Run as GID"
+      zh-Hant: "运行用户组 ID"
+      zh: "运行用户组 ID"
+      tr: "Run as GID"
+  - default: Asia/Shanghai
+    edit: true
+    envKey: TZ
+    labelEn: "Timezone"
+    labelZh: "时区"
+    required: false
+    type: text
+    label:
+      en: "Timezone"
+      es-es: "Timezone"
+      ja: "Timezone"
+      ms: "Timezone"
+      pt-br: "Timezone"
+      ru: "Timezone"
+      ko: "Timezone"
+      zh-Hant: "时区"
+      zh: "时区"
+      tr: "Timezone"

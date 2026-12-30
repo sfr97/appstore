@@ -1,0 +1,93 @@
+additionalProperties:
+  formFields:
+  - default: 8080
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    labelEn: "Web Port"
+    labelZh: "网页端口"
+    required: true
+    rule: paramPort
+    type: number
+    label:
+      en: "Web Port"
+      es-es: "Web Port"
+      ja: "Web Port"
+      ms: "Web Port"
+      pt-br: "Web Port"
+      ru: "Web Port"
+      ko: "Web Port"
+      zh-Hant: "网页端口"
+      zh: "网页端口"
+      tr: "Web Port"
+  - default: ""
+    edit: true
+    envKey: PUBLIC_URL
+    labelEn: "Public URL"
+    labelZh: "对外访问地址"
+    required: false
+    type: text
+    label:
+      en: "Public URL"
+      es-es: "Public URL"
+      ja: "Public URL"
+      ms: "Public URL"
+      pt-br: "Public URL"
+      ru: "Public URL"
+      ko: "Public URL"
+      zh-Hant: "对外访问地址"
+      zh: "对外访问地址"
+      tr: "Public URL"
+  - default: "127.0.0.1"
+    edit: true
+    envKey: PUBLIC_DOMAIN
+    labelEn: "Fallback domain/IP"
+    labelZh: "兼容：公网域名/IP"
+    required: false
+    type: text
+    label:
+      en: "Fallback domain/IP"
+      es-es: "Fallback domain/IP"
+      ja: "Fallback domain/IP"
+      ms: "Fallback domain/IP"
+      pt-br: "Fallback domain/IP"
+      ru: "Fallback domain/IP"
+      ko: "Fallback domain/IP"
+      zh-Hant: "兼容：公网域名/IP"
+      zh: "兼容：公网域名/IP"
+      tr: "Fallback domain/IP"
+  - default: "http"
+    edit: true
+    envKey: PUBLIC_SCHEME
+    labelEn: "Fallback scheme"
+    labelZh: "兼容：协议"
+    required: false
+    type: text
+    label:
+      en: "Fallback scheme"
+      es-es: "Fallback scheme"
+      ja: "Fallback scheme"
+      ms: "Fallback scheme"
+      pt-br: "Fallback scheme"
+      ru: "Fallback scheme"
+      ko: "Fallback scheme"
+      zh-Hant: "兼容：协议"
+      zh: "兼容：协议"
+      tr: "Fallback scheme"
+  - default: "Asia/Shanghai"
+    edit: true
+    envKey: TZ
+    labelEn: "Timezone"
+    labelZh: "时区"
+    required: false
+    type: text
+    label:
+      en: "Timezone"
+      es-es: "Timezone"
+      ja: "Timezone"
+      ms: "Timezone"
+      pt-br: "Timezone"
+      ru: "Timezone"
+      ko: "Timezone"
+      zh-Hant: "时区"
+      zh: "时区"
+      tr: "Timezone"

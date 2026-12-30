@@ -1,0 +1,39 @@
+additionalProperties:
+  formFields:
+  - default: 9527
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    labelEn: "Web Port"
+    labelZh: "网页端口"
+    required: true
+    rule: paramPort
+    type: number
+    label:
+      en: "Web Port"
+      es-es: "Web Port"
+      ja: "Web Port"
+      ms: "Web Port"
+      pt-br: "Web Port"
+      ru: "Web Port"
+      ko: "Web Port"
+      zh-Hant: "网页端口"
+      zh: "网页端口"
+      tr: "Web Port"
+  - default: "Asia/Shanghai"
+    edit: true
+    envKey: TZ
+    labelEn: "Timezone"
+    labelZh: "时区"
+    required: false
+    type: text
+    label:
+      en: "Timezone"
+      es-es: "Timezone"
+      ja: "Timezone"
+      ms: "Timezone"
+      pt-br: "Timezone"
+      ru: "Timezone"
+      ko: "Timezone"
+      zh-Hant: "时区"
+      zh: "时区"
+      tr: "Timezone"

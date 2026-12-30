@@ -1,0 +1,21 @@
+additionalProperties:
+  formFields:
+  - default: 8899
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    labelEn: "Web UI Port"
+    labelZh: "网页端口"
+    required: true
+    rule: paramPort
+    type: number
+    label:
+      en: "Web UI Port"
+      es-es: "Web UI Port"
+      ja: "Web UI Port"
+      ms: "Web UI Port"
+      pt-br: "Web UI Port"
+      ru: "Web UI Port"
+      ko: "Web UI Port"
+      zh-Hant: "网页端口"
+      zh: "网页端口"
+      tr: "Web UI Port"

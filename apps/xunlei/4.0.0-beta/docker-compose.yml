@@ -1,0 +1,34 @@
+services:
+  xunlei:
+    image: cnk3x/xunlei:4.0.0-beta
+    # 非官方容器版，镜像由 cnk3x 维护；国内拉不动可换 ghcr.io/cnk3x/xunlei 或自己的加速地址
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    hostname: xunlei
+    networks:
+      - 1panel-network
+    # 迅雷套件安装/运行需要这个能力，上游 compose 就是 cap_add: [SYS_ADMIN]（与 privileged 模式二选一）
+    cap_add:
+      - SYS_ADMIN
+    ports:
+      - "${PANEL_APP_PORT_HTTP}:2345"
+    environment:
+      # 容器内路径固定：下载目录、数据目录，宿主机目录在 volumes 里绑
+      XL_DIR_DOWNLOAD: /xunlei/downloads
+      XL_DIR_DATA: /xunlei/data
+      # 下载文件属主，0 为 root；想让普通账号能直接读写改成该账号的 UID/GID（一般 1000）
+      XL_UID: "${XL_UID:-0}"
+      XL_GID: "${XL_GID:-0}"
+      TZ: ${TZ:-Asia/Shanghai}
+    volumes:
+      # 登录信息、下载进度
+      - ./data:/xunlei/data
+      # 下载文件落这里（面板应用目录下，想放到别的盘改这一行左侧路径）
+      - ./downloads:/xunlei/downloads
+      # 迅雷套件缓存，删掉会重新从迅雷服务器下载
+      - ./cache:/xunlei/var/packages/pan-xunlei-com
+    labels:
+      createdBy: "Apps"
+networks:
+  1panel-network:
+    external: true

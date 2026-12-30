@@ -1,0 +1,34 @@
+name: MediaGo
+tags:
+  - "实用工具"
+  - "下载工具"
+title: "MediaGo 视频下载"
+description: "视频下载器：在浏览器里打开下载面板，粘贴链接或用内置嗅探抓取视频，支持 yt-dlp 的上千个站点与 m3u8 流，下载完还能直接在面板里转码。"
+additionalProperties:
+  key: mediago
+  name: MediaGo
+  tags:
+    - Tool
+  shortDescZh: "浏览器里的视频下载面板（yt-dlp 上千站点 + 嗅探 + 转码）"
+  shortDescEn: "Video downloader dashboard in the browser (yt-dlp, sniffer, transcoding)"
+  description:
+    en: "Video downloader with a browser dashboard: paste a link or use the built-in sniffer, download from the thousand-plus sites yt-dlp supports (including m3u8 streams), then convert formats right in the panel."
+    es-es: "Descargador de video con panel web: pega un enlace o usa el detector integrado, descarga de los mas de mil sitios compatibles con yt-dlp y convierte formatos desde el panel."
+    ja: "ブラウザで使う動画ダウンローダー。リンクを貼るか内蔵スニッファで取得し、yt-dlp が対応する 1000 以上のサイトから保存、パネル内で形式変換もできます。"
+    ms: "Pemuat turun video dengan papan pemuka pelayar: tampal pautan atau guna penghidu terbina dalam, muat turun daripada lebih seribu laman yang disokong yt-dlp dan tukar format dalam panel."
+    pt-br: "Baixador de videos com painel no navegador: cole um link ou use o detector integrado, baixe de mais de mil sites suportados pelo yt-dlp e converta formatos no proprio painel."
+    ru: "Загрузчик видео с веб-панелью: вставьте ссылку или используйте встроенный сниффер, качайте с тысяч сайтов, поддерживаемых yt-dlp, и конвертируйте форматы прямо в панели."
+    ko: "브라우저 대시보드형 동영상 다운로더. 링크를 붙여넣거나 내장 스니퍼로 수집하고, yt-dlp가 지원하는 1000개 이상 사이트에서 내려받은 뒤 패널에서 형식 변환까지 할 수 있습니다."
+    zh-Hant: "影片下載器：在瀏覽器裡打開下載面板，貼上連結或用內建嗅探抓取影片，支援 yt-dlp 的上千個網站與 m3u8 串流，下載完還可以直接在面板裡轉檔。"
+    zh: "视频下载器：在浏览器里打开下载面板，粘贴链接或用内置嗅探抓取视频，支持 yt-dlp 的上千个站点与 m3u8 流，下载完还能直接在面板里转码。"
+    tr: "Tarayici paneli olan video indirici: baglantiyi yapistirin veya yerlesik yakalayiciyi kullanin, yt-dlp destekli binlerce siteden indirin ve panelde format donusturun."
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+    - arm64
+  recommend: 0
+  website: https://downloader.caorushizi.cn
+  github: https://github.com/mediago-dev/mediago
+  document: https://downloader.caorushizi.cn/documents.html

@@ -1,0 +1,34 @@
+name: 迅雷远程下载
+tags:
+  - "实用工具"
+  - "下载工具"
+title: "迅雷远程下载"
+description: "迅雷远程下载服务（cnk3x/xunlei 非官方容器版）。登录迅雷账号后可在网页端远程添加下载任务，支持离线下载、云盘取回与远程管理，下载文件保存在宿主机下载目录。"
+additionalProperties:
+  key: xunlei
+  name: 迅雷远程下载
+  tags:
+    - Tool
+  shortDescZh: "迅雷远程下载（网页端加任务，离线下载 + 云盘取回）"
+  shortDescEn: "Xunlei remote download with web UI, offline download and cloud retrieval"
+  description:
+    en: "Xunlei remote download service (unofficial container build by cnk3x). Sign in with your Xunlei account to add download tasks from the web UI, with offline download, cloud retrieval and remote management; files are saved to the host download folder."
+    es-es: "Servicio de descarga remota Xunlei (contenedor no oficial de cnk3x). Inicia sesion con tu cuenta Xunlei para anadir tareas desde la web, con descarga offline, recuperacion de la nube y gestion remota."
+    ja: "迅雷リモートダウンロードサービス(cnk3x による非公式コンテナ版)。迅雷アカウントでログインし、Web UI からダウンロードタスクを追加できます。オフラインダウンロードやクラウド取得、リモート管理に対応し、ファイルはホストのダウンロードフォルダに保存されます。"
+    ms: "Perkhidmatan muat turun jauh Xunlei (versi kontena tidak rasmi oleh cnk3x). Log masuk dengan akaun Xunlei untuk menambah tugas muat turun dari UI web, dengan muat turun luar talian dan pengurusan jauh."
+    pt-br: "Servico de download remoto Xunlei (container nao oficial do cnk3x). Entre com sua conta Xunlei para adicionar tarefas pela interface web, com download offline, recuperacao da nuvem e gerenciamento remoto."
+    ru: "Сервис удаленной загрузки Xunlei (неофициальная сборка cnk3x). Войдите в аккаунт Xunlei и добавляйте задачи из веб-интерфейса; поддерживаются офлайн-загрузка, получение из облака и удаленное управление."
+    ko: "쉰레이 원격 다운로드 서비스(cnk3x 비공식 컨테이너 버전). 쉰레이 계정으로 로그인하면 웹 UI에서 다운로드 작업을 추가할 수 있으며 오프라인 다운로드, 클라우드 가져오기, 원격 관리를 지원합니다."
+    zh-Hant: "迅雷遠端下載服務（cnk3x/xunlei 非官方容器版）。登入迅雷帳號後可在網頁端遠端新增下載任務，支援離線下載、雲端取用與遠端管理，下載檔案保存在主機下載目錄。"
+    zh: "迅雷远程下载服务（cnk3x/xunlei 非官方容器版）。登录迅雷账号后可在网页端远程添加下载任务，支持离线下载、云盘取回与远程管理，下载文件保存在宿主机下载目录。"
+    tr: "Xunlei uzaktan indirme hizmeti (cnk3x tarafindan resmi olmayan konteyner surumu). Xunlei hesabinizla giris yapip web arayuzunden indirme gorevi ekleyin; cevrimdisi indirme ve uzaktan yonetim desteklenir."
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+    - arm64
+  recommend: 0
+  website: https://github.com/cnk3x/xunlei
+  github: https://github.com/cnk3x/xunlei
+  document: https://github.com/cnk3x/xunlei

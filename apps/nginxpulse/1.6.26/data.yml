@@ -1,0 +1,94 @@
+additionalProperties:
+  formFields:
+  - default: 8088
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    labelEn: "Web Port"
+    labelZh: "网页端口"
+    required: true
+    rule: paramPort
+    type: number
+    label:
+      en: "Web Port"
+      es-es: "Web Port"
+      ja: "Web Port"
+      ms: "Web Port"
+      pt-br: "Web Port"
+      ru: "Web Port"
+      ko: "Web Port"
+      zh-Hant: "网页端口"
+      zh: "网页端口"
+      tr: "Web Port"
+  - default: 8089
+    edit: true
+    envKey: PANEL_APP_PORT_API
+    labelEn: "Backend API Port"
+    labelZh: "后端 API 端口"
+    required: true
+    rule: paramPort
+    type: number
+    label:
+      en: "Backend API Port"
+      es-es: "Backend API Port"
+      ja: "Backend API Port"
+      ms: "Backend API Port"
+      pt-br: "Backend API Port"
+      ru: "Backend API Port"
+      ko: "Backend API Port"
+      zh-Hant: "后端 API 端口"
+      zh: "后端 API 端口"
+      tr: "Backend API Port"
+  - default: 1000
+    edit: true
+    envKey: PUID
+    labelEn: "Run as UID"
+    labelZh: "运行用户 ID"
+    required: false
+    type: number
+    label:
+      en: "Run as UID"
+      es-es: "Run as UID"
+      ja: "Run as UID"
+      ms: "Run as UID"
+      pt-br: "Run as UID"
+      ru: "Run as UID"
+      ko: "Run as UID"
+      zh-Hant: "运行用户 ID"
+      zh: "运行用户 ID"
+      tr: "Run as UID"
+  - default: 1000
+    edit: true
+    envKey: PGID
+    labelEn: "Run as GID"
+    labelZh: "运行用户组 ID"
+    required: false
+    type: number
+    label:
+      en: "Run as GID"
+      es-es: "Run as GID"
+      ja: "Run as GID"
+      ms: "Run as GID"
+      pt-br: "Run as GID"
+      ru: "Run as GID"
+      ko: "Run as GID"
+      zh-Hant: "运行用户组 ID"
+      zh: "运行用户组 ID"
+      tr: "Run as GID"
+  - default: "Asia/Shanghai"
+    edit: true
+    envKey: TZ
+    labelEn: "Timezone"
+    labelZh: "时区"
+    required: false
+    type: text
+    label:
+      en: "Timezone"
+      es-es: "Timezone"
+      ja: "Timezone"
+      ms: "Timezone"
+      pt-br: "Timezone"
+      ru: "Timezone"
+      ko: "Timezone"
+      zh-Hant: "时区"
+      zh: "时区"
+      tr: "Timezone"

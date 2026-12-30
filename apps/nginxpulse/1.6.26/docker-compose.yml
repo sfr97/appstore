@@ -1,0 +1,35 @@
+services:
+  nginxpulse:
+    # 上游镜像，多架构（amd64 / arm64）
+    image: magiccoders/nginxpulse:v1.6.26
+    # Upstream image: magiccoders/nginxpulse:v1.6.26
+    container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
+    networks:
+      - 1panel-network
+    ports:
+      # 8088 是网页界面，8089 是后端 API（页面会直接请求它），两个都要留
+      - "${PANEL_APP_PORT_HTTP}:8088"
+      - "${PANEL_APP_PORT_API}:8089"
+    environment:
+      # 日志按系统时区解析，时区不对统计结果会整体错位
+      TZ: ${TZ:-Asia/Shanghai}
+      # 容器以这个 uid/gid 运行，要和宿主机日志、数据目录的属主一致
+      PUID: "${PUID:-1000}"
+      PGID: "${PGID:-1000}"
+    volumes:
+      # 把 Nginx 的访问日志目录挂进来（只读），换成你自己的实际路径
+      - ./logs:/share/logs:ro
+      # 站点配置、统计结果
+      - ./nginxpulse_data:/app/var/nginxpulse_data
+      # 内置 PostgreSQL 的数据目录，删了统计历史全丢
+      - ./pgdata:/app/var/pgdata
+      # 初始化向导保存的配置
+      - ./configs:/app/configs
+    # 给内置 PostgreSQL 足够时间做一致性关闭，别删
+    stop_grace_period: 90s
+    labels:
+      createdBy: "Apps"
+networks:
+  1panel-network:
+    external: true
