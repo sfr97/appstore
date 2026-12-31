@@ -1,0 +1,46 @@
+services:
+  litepan:
+    image: ghcr.nju.edu.cn/sfr97/dh-litepan:v1.1.1
+    # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
+    # Swap the line above for the line below if the mirror is unreachable.
+    # image: ghcr.io/sfr97/dh-litepan:v1.1.1
+    # Upstream image: ponphil/litepan:v1.1.1
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      # Web panel. The listener comes from LITEPAN_LISTEN which is baked into the
+      # image as :5211, and it takes a full address rather than a bare port, so
+      # the container side is fixed and only the host port is adjustable.
+      - ${PANEL_APP_PORT_HTTP}:5211
+      # Built-in magnet client (TCP / uTP / DHT). Change the ports in the panel
+      # settings and update these mappings to match.
+      - ${PANEL_APP_PORT_MAGNET_TCP}:42069
+      - ${PANEL_APP_PORT_MAGNET_UDP}:42069/udp
+    # These three settings are not conveniences, the FUSE mount feature stops
+    # working without them:
+    #  - privileged: the binary calls unix.Unmount and fusermount to release mounts
+    #  - pid host: it reads /proc/self/mountinfo to detect busy mount points
+    #  - /dev/fuse: the kernel device FUSE needs inside the container
+    privileged: true
+    pid: "host"
+    devices:
+      - /dev/fuse:/dev/fuse
+    environment:
+      # Affects log timestamps and scheduled tasks.
+      TZ: ${TZ}
+    volumes:
+      # SQLite database (litepan.db), caches and generated secrets.
+      - ./data:/app/data
+      # Generated .strm files, nfo and artwork for Emby / Jellyfin.
+      - ./strm:/app/strm
+      # FUSE mount points. shared propagation is required so sub-mounts become
+      # visible on the host; without it mounted drives stay invisible to
+      # containers and apps that expect to read the host path.
+      - ./mounts:/app/mounts:shared
+    labels:
+      createdBy: Apps
+networks:
+  1panel-network:
+    external: true

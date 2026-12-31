@@ -1,0 +1,40 @@
+services:
+  oneimg:
+    image: ghcr.nju.edu.cn/sfr97/dh-oneimg-oneimg:4.0.9
+    # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
+    # Swap the line above for the line below if the mirror is unreachable.
+    # image: ghcr.io/sfr97/dh-oneimg-oneimg:4.0.9
+    # Upstream image: onexru/oneimg-oneimg:4.0.9
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      # Left side is the host port entered at install time; the container always
+      # listens on SERVER_PORT=8080 (the upstream image EXPOSE value).
+      - ${PANEL_APP_PORT_HTTP}:8080
+    environment:
+      # Container listen port. Kept at the image default so the mapping above stays valid.
+      SERVER_PORT: 8080
+      # Must be the real external address: the app builds every returned image URL
+      # from this value and never reflects the request Host. Wrong here means every
+      # image link the panel hands out points at localhost.
+      APP_URL: ${APP_URL}
+      # Comma-separated IPs/CIDRs of reverse proxy egress addresses. Only their
+      # X-Forwarded-For is trusted as the client IP. Leaving it empty makes the
+      # per-IP login limit (30/min) global, so one visitor can lock everyone out.
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES}
+      # Per-file upload limit in bytes. The binary enforces an additional 32MB cap.
+      MAX_FILE_SIZE: ${MAX_FILE_SIZE}
+      # SESSION_SECRET / CONFIG_SECRET are deliberately unset: the app generates
+      # them on first start and persists them in ./data, so they survive upgrades.
+    volumes:
+      # SQLite database, secrets and the generated initial admin password.
+      - ./data:/app/data
+      # Locally stored images.
+      - ./uploads:/app/uploads
+    labels:
+      createdBy: Apps
+networks:
+  1panel-network:
+    external: true

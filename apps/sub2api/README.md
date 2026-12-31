@@ -1,5 +1,7 @@
 # Sub2API
 
+## 产品介绍
+
 Sub2API 是开源的 AI 订阅转 API 网关：把 Claude、OpenAI、Gemini、Grok 等订阅账号统一接入成标准 API，
 支持拼车共享与成本分摊，下游可直接用 OpenAI 兼容协议调用。
 

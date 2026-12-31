@@ -1,0 +1,78 @@
+additionalProperties:
+  formFields:
+  - default: 5211
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    labelEn: Web UI Port
+    labelZh: Web 端口
+    required: true
+    rule: paramPort
+    type: number
+    label:
+      en: Web UI Port
+      es-es: Puerto de la interfaz web
+      ja: Web UI ポート
+      ms: Port Web UI
+      pt-br: Porta da interface web
+      ru: Порт веб-интерфейса
+      ko: 웹 UI 포트
+      zh-Hant: Web 埠
+      zh: Web 端口
+      tr: Web UI Bağlantı Noktası
+  - default: 42069
+    edit: true
+    envKey: PANEL_APP_PORT_MAGNET_TCP
+    labelEn: Magnet TCP Port
+    labelZh: 离线下载 TCP 端口
+    required: false
+    rule: paramPort
+    type: number
+    label:
+      en: Magnet TCP Port
+      es-es: Puerto TCP de magnet
+      ja: Magnet TCP ポート
+      ms: Port TCP Magnet
+      pt-br: Porta TCP do magnet
+      ru: TCP-порт magnet
+      ko: 마그넷 TCP 포트
+      zh-Hant: 離線下載 TCP 埠
+      zh: 离线下载 TCP 端口
+      tr: Magnet TCP Bağlantı Noktası
+  - default: 42069
+    edit: true
+    envKey: PANEL_APP_PORT_MAGNET_UDP
+    labelEn: Magnet UDP Port
+    labelZh: 离线下载 UDP 端口
+    required: false
+    rule: paramPort
+    type: number
+    label:
+      en: Magnet UDP Port
+      es-es: Puerto UDP de magnet
+      ja: Magnet UDP ポート
+      ms: Port UDP Magnet
+      pt-br: Porta UDP do magnet
+      ru: UDP-порт magnet
+      ko: 마그넷 UDP 포트
+      zh-Hant: 離線下載 UDP 埠
+      zh: 离线下载 UDP 端口
+      tr: Magnet UDP Bağlantı Noktası
+  - default: Asia/Shanghai
+    edit: true
+    envKey: TZ
+    labelEn: Timezone
+    labelZh: 时区
+    required: false
+    rule: paramCommon
+    type: text
+    label:
+      en: Timezone
+      es-es: Zona horaria
+      ja: タイムゾーン
+      ms: Zon Waktu
+      pt-br: Fuso horario
+      ru: Часовой пояс
+      ko: 시간대
+      zh-Hant: 時區
+      zh: 时区
+      tr: Saat Dilimi

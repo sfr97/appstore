@@ -13,6 +13,13 @@ additionalProperties:
       en: Database Service
       zh: 数据库服务
       zh-Hant: 資料庫服務
+      es-es: Servicio de base de datos
+      ja: データベースサービス
+      ms: Perkhidmatan pangkalan data
+      pt-br: Serviço de banco de dados
+      ru: Сервис базы данных
+      ko: 데이터베이스 서비스
+      tr: Veritabanı hizmeti
     required: true
     type: apps
     values:
@@ -26,6 +33,13 @@ additionalProperties:
       en: Database
       zh: 数据库名
       zh-Hant: 資料庫名
+      es-es: Base de datos
+      ja: データベース
+      ms: Pangkalan data
+      pt-br: Banco de dados
+      ru: База данных
+      ko: 데이터베이스
+      tr: Veritabanı
     random: true
     required: true
     rule: paramCommon
@@ -38,6 +52,13 @@ additionalProperties:
       en: Database User
       zh: 数据库用户
       zh-Hant: 資料庫用戶
+      es-es: Usuario de base de datos
+      ja: データベースユーザー
+      ms: Pengguna pangkalan data
+      pt-br: Usuário do banco de dados
+      ru: Пользователь базы данных
+      ko: 데이터베이스 사용자
+      tr: Veritabanı kullanıcısı
     random: true
     required: true
     rule: paramCommon
@@ -50,6 +71,13 @@ additionalProperties:
       en: Database Password
       zh: 数据库密码
       zh-Hant: 資料庫密碼
+      es-es: Contraseña de base de datos
+      ja: データベースのパスワード
+      ms: Kata laluan pangkalan data
+      pt-br: Senha do banco de dados
+      ru: Пароль базы данных
+      ko: 데이터베이스 비밀번호
+      tr: Veritabanı parolası
     random: true
     required: true
     type: password
@@ -62,6 +90,13 @@ additionalProperties:
       en: Redis Service
       zh: Redis 服务
       zh-Hant: Redis 服務
+      es-es: Servicio Redis
+      ja: Redis サービス
+      ms: Perkhidmatan Redis
+      pt-br: Serviço Redis
+      ru: Сервис Redis
+      ko: Redis 서비스
+      tr: Redis hizmeti
     required: true
     type: service
   - default: ""
@@ -73,6 +108,13 @@ additionalProperties:
       en: Redis Password
       zh: Redis 密码
       zh-Hant: Redis 密碼
+      es-es: Contraseña de Redis
+      ja: Redis パスワード
+      ms: Kata laluan Redis
+      pt-br: Senha do Redis
+      ru: Пароль Redis
+      ko: Redis 비밀번호
+      tr: Redis parolası
     type: text
   - default: 8080
     edit: true
@@ -83,6 +125,13 @@ additionalProperties:
       en: Port
       zh: 端口
       zh-Hant: 埠
+      es-es: Puerto
+      ja: ポート
+      ms: Port
+      pt-br: Porta
+      ru: Порт
+      ko: 포트
+      tr: Bağlantı noktası
     required: true
     rule: paramPort
     type: number
@@ -95,6 +144,13 @@ additionalProperties:
       en: Server Mode
       zh: 服务模式
       zh-Hant: 服務模式
+      es-es: Modo servidor
+      ja: サーバーモード
+      ms: Mod pelayan
+      pt-br: Modo servidor
+      ru: Режим сервера
+      ko: 서버 모드
+      tr: Sunucu modu
     required: true
     type: select
     values:
@@ -111,6 +167,13 @@ additionalProperties:
       en: Run Mode
       zh: 运行模式
       zh-Hant: 執行模式
+      es-es: Modo de ejecución
+      ja: 実行モード
+      ms: Mod pelaksanaan
+      pt-br: Modo de execução
+      ru: Режим работы
+      ko: 실행 모드
+      tr: Çalışma modu
     required: true
     type: select
     values:
@@ -127,6 +190,13 @@ additionalProperties:
       en: Admin Email
       zh: 管理员邮箱
       zh-Hant: 管理員信箱
+      es-es: Correo del administrador
+      ja: 管理者メール
+      ms: E-mel pentadbir
+      pt-br: E-mail do administrador
+      ru: Эл. почта администратора
+      ko: 관리자 이메일
+      tr: Yönetici e-postası
     required: true
     type: text
   - default: ""
@@ -138,6 +208,13 @@ additionalProperties:
       en: Admin Password (8-72 bytes)
       zh: 管理员密码（8-72 位）
       zh-Hant: 管理員密碼（8-72 位）
+      es-es: Contraseña del administrador (8-72 bytes)
+      ja: 管理者パスワード（8〜72 バイト）
+      ms: Kata laluan pentadbir (8-72 bait)
+      pt-br: Senha do administrador (8-72 bytes)
+      ru: Пароль администратора (8–72 байта)
+      ko: 관리자 비밀번호 (8-72바이트)
+      tr: Yönetici parolası (8-72 bayt)
     required: true
     rule: paramComplexity
     type: password
@@ -150,6 +227,13 @@ additionalProperties:
       en: JWT Secret (random hex)
       zh: JWT 密钥（随机字符串）
       zh-Hant: JWT 密鑰（隨機字串）
+      es-es: Secreto JWT (hex aleatorio)
+      ja: JWT シークレット（ランダムな 16 進数）
+      ms: Rahsia JWT (hex rawak)
+      pt-br: Segredo JWT (hex aleatório)
+      ru: Секрет JWT (случайный hex)
+      ko: JWT 비밀 키 (임의 16진수)
+      tr: JWT gizli anahtarı (rastgele hex)
     random: true
     required: true
     type: text
@@ -162,6 +246,13 @@ additionalProperties:
       en: TOTP Encryption Key (random hex)
       zh: TOTP 加密密钥（随机字符串）
       zh-Hant: TOTP 加密密鑰（隨機字串）
+      es-es: Clave de cifrado TOTP (hex aleatorio)
+      ja: TOTP 暗号化キー（ランダムな 16 進数）
+      ms: Kunci penyulitan TOTP (hex rawak)
+      pt-br: Chave de criptografia TOTP (hex aleatório)
+      ru: Ключ шифрования TOTP (случайный hex)
+      ko: TOTP 암호화 키 (임의 16진수)
+      tr: TOTP şifreleme anahtarı (rastgele hex)
     random: true
     required: true
     type: text
@@ -174,6 +265,13 @@ additionalProperties:
       en: Time Zone
       zh: 时区
       zh-Hant: 時區
+      es-es: Zona horaria
+      ja: タイムゾーン
+      ms: Zon waktu
+      pt-br: Fuso horário
+      ru: Часовой пояс
+      ko: 시간대
+      tr: Saat dilimi
     required: true
     type: text
   - default: ""
@@ -185,5 +283,12 @@ additionalProperties:
       en: GitHub Proxy (optional)
       zh: GitHub 代理（可选，留空直连）
       zh-Hant: GitHub 代理（可選，留空直連）
+      es-es: Proxy de GitHub (opcional, vacío para conexión directa)
+      ja: GitHub プロキシ（任意、空欄で直接接続）
+      ms: Proksi GitHub (pilihan, kosong untuk sambungan terus)
+      pt-br: Proxy do GitHub (opcional, vazio para conexão direta)
+      ru: Прокси GitHub (необязательно, пусто — напрямую)
+      ko: GitHub 프록시 (선택, 비우면 직접 연결)
+      tr: GitHub proxy (isteğe bağlı, boş bırakılırsa doğrudan)
     required: false
     type: text

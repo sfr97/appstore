@@ -1,5 +1,7 @@
 # Sub2API
 
+## Introduction
+
 Sub2API is an open-source gateway that turns AI subscriptions (Claude, OpenAI, Gemini, Grok) into a single
 standard API, with shared quotas and cost splitting. Downstream clients can call it with the OpenAI-compatible protocol.
 

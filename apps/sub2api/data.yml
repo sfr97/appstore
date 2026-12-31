@@ -14,6 +14,13 @@ additionalProperties:
     en: One API gateway for Claude, OpenAI, Gemini and Grok subscriptions; supports shared quotas and cost splitting.
     zh: 把 Claude、OpenAI、Gemini、Grok 等订阅统一接入成标准 API，支持拼车共享与成本分摊。
     zh-Hant: 把 Claude、OpenAI、Gemini、Grok 等訂閱統一接入成標準 API，支援拼車共享與成本分攤。
+    es-es: Una puerta de enlace API para suscripciones de Claude, OpenAI, Gemini y Grok; admite cuotas compartidas y reparto de costes.
+    ja: Claude、OpenAI、Gemini、Grok などのサブスクリプションを標準 API にまとめるゲートウェイ。相乗り共有とコスト分担に対応します。
+    ms: Satu gateway API untuk langganan Claude, OpenAI, Gemini dan Grok; menyokong kuota dikongsi dan perkongsian kos.
+    pt-br: Um gateway de API para assinaturas do Claude, OpenAI, Gemini e Grok; suporta cotas compartilhadas e divisão de custos.
+    ru: Шлюз API для подписок Claude, OpenAI, Gemini и Grok; поддерживает совместное использование квот и разделение затрат.
+    ko: Claude, OpenAI, Gemini, Grok 구독을 표준 API로 통합하는 게이트웨이입니다. 공유 할당량과 비용 분담을 지원합니다.
+    tr: Claude, OpenAI, Gemini ve Grok aboneliklerini tek bir standart API'de birleştiren geçit. Ortak kota ve maliyet paylaşımını destekler.
   type: website
   crossVersionUpdate: true
   limit: 0

@@ -1,0 +1,78 @@
+additionalProperties:
+  formFields:
+  - default: 8080
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    labelEn: Port
+    labelZh: 端口
+    required: true
+    rule: paramPort
+    type: number
+    label:
+      en: Port
+      es-es: Puerto
+      ja: ポート
+      ms: Port
+      pt-br: Porta
+      ru: Порт
+      ko: 포트
+      zh-Hant: 埠
+      zh: 端口
+      tr: Bağlantı Noktası
+  - default: http://127.0.0.1:8080
+    edit: true
+    envKey: APP_URL
+    labelEn: Site URL
+    labelZh: 站点对外地址
+    required: true
+    rule: paramHttp
+    type: text
+    label:
+      en: Site URL
+      es-es: URL del sitio
+      ja: サイトURL
+      ms: URL Laman
+      pt-br: URL do site
+      ru: URL сайта
+      ko: 사이트 URL
+      zh-Hant: 站點對外網址
+      zh: 站点对外地址
+      tr: Site URL'si
+  - default: 127.0.0.1,172.16.0.0/12
+    edit: true
+    envKey: TRUSTED_PROXIES
+    labelEn: Trusted Proxies
+    labelZh: 受信反向代理
+    required: false
+    rule: paramCommon
+    type: text
+    label:
+      en: Trusted Proxies
+      es-es: Proxies de confianza
+      ja: 信頼するプロキシ
+      ms: Proksi Dipercayai
+      pt-br: Proxies confiaveis
+      ru: Доверенные прокси
+      ko: 신뢰할 프록시
+      zh-Hant: 受信反向代理
+      zh: 受信反向代理
+      tr: Guvenilen Proksiler
+  - default: 10485760
+    edit: true
+    envKey: MAX_FILE_SIZE
+    labelEn: Max File Size (bytes)
+    labelZh: 单文件大小上限（字节）
+    required: true
+    rule: paramCommon
+    type: text
+    label:
+      en: Max File Size (bytes)
+      es-es: Tamano maximo de archivo (bytes)
+      ja: 最大ファイルサイズ（バイト）
+      ms: Saiz Fail Maksimum (bait)
+      pt-br: Tamanho maximo do arquivo (bytes)
+      ru: Максимальный размер файла (байт)
+      ko: 최대 파일 크기(바이트)
+      zh-Hant: 單檔大小上限（位元組）
+      zh: 单文件大小上限（字节）
+      tr: Maksimum Dosya Boyutu (bayt)
