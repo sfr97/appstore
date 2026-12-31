@@ -1,0 +1,183 @@
+additionalProperties:
+  formFields:
+  - default: 9321
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    labelEn: Port
+    labelZh: 端口
+    required: true
+    rule: paramPort
+    type: number
+    label:
+      en: Port
+      es-es: Puerto
+      ja: ポート
+      ms: Port
+      pt-br: Porta
+      ru: Порт
+      ko: 포트
+      zh-Hant: 埠
+      zh: 端口
+      tr: Bağlantı Noktası
+  - default: ''
+    edit: true
+    envKey: TOKEN
+    labelEn: Access Token
+    labelZh: 访问 Token
+    required: true
+    type: password
+    label:
+      en: Access Token
+      es-es: Token de acceso
+      ja: アクセストークン
+      ms: Token Akses
+      pt-br: Token de acesso
+      ru: Токен доступа
+      ko: 액세스 토큰
+      zh-Hant: 存取 Token
+      zh: 访问 Token
+      tr: Erişim Belirteci
+  - default: ''
+    edit: true
+    envKey: ADMIN_TOKEN
+    labelEn: Admin Token (system management)
+    labelZh: 管理员 Token（系统管理）
+    required: false
+    type: password
+    label:
+      en: Admin Token (system management)
+      es-es: Token de administrador (gestion del sistema)
+      ja: 管理者トークン（システム管理）
+      ms: Token Admin (pengurusan sistem)
+      pt-br: Token de administrador (gestao do sistema)
+      ru: Токен администратора (управление системой)
+      ko: 관리자 토큰(시스템 관리)
+      zh-Hant: 管理員 Token（系統管理）
+      zh: 管理员 Token（系统管理）
+      tr: Yonetici Belirteci (sistem yonetimi)
+  - default: douban,360,renren,hanjutv
+    edit: true
+    envKey: SOURCE_ORDER
+    labelEn: Source Order
+    labelZh: 数据源顺序
+    required: false
+    type: text
+    label:
+      en: Source Order
+      es-es: Orden de fuentes
+      ja: ソース順序
+      ms: Susunan Sumber
+      pt-br: Ordem das fontes
+      ru: Порядок источников
+      ko: 소스 순서
+      zh-Hant: 資料源順序
+      zh: 数据源顺序
+      tr: Kaynak Sirasi
+  - default: https://api.danmu.icu
+    edit: true
+    envKey: OTHER_SERVER
+    labelEn: Fallback Server
+    labelZh: 兜底服务器
+    required: false
+    type: text
+    label:
+      en: Fallback Server
+      es-es: Servidor alternativo
+      ja: フォールバックサーバー
+      ms: Pelayan Sandaran
+      pt-br: Servidor alternativo
+      ru: Резервный сервер
+      ko: 대체 서버
+      zh-Hant: 備援伺服器
+      zh: 兜底服务器
+      tr: Yedek Sunucu
+  - default: 3
+    edit: true
+    envKey: RATE_LIMIT_MAX_REQUESTS
+    labelEn: Rate Limit (req/min/IP, 0=off)
+    labelZh: 限流（次/分/IP，0 关闭）
+    required: false
+    type: number
+    label:
+      en: Rate Limit (req/min/IP, 0=off)
+      es-es: Limite (req/min/IP, 0=off)
+      ja: レート制限（回/分/IP、0=無効）
+      ms: Had Kadar (permintaan/min/IP, 0=mati)
+      pt-br: Limite (req/min/IP, 0=desligado)
+      ru: Ограничение (зап/мин/IP, 0=выкл)
+      ko: 속도 제한(요청/분/IP, 0=해제)
+      zh-Hant: 限流（次/分/IP，0 關閉）
+      zh: 限流（次/分/IP，0 关闭）
+      tr: Hiz Limiti (istek/dk/IP, 0=kapali)
+  - default: http
+    edit: true
+    envKey: DANMU_API_PUBLIC_PROTO
+    labelEn: Public Protocol (http/https)
+    labelZh: 对外协议（http/https）
+    required: false
+    type: text
+    label:
+      en: Public Protocol (http/https)
+      es-es: Protocolo publico (http/https)
+      ja: 公開プロトコル（http/https）
+      ms: Protokol Awam (http/https)
+      pt-br: Protocolo publico (http/https)
+      ru: Публичный протокол (http/https)
+      ko: 공개 프로토콜(http/https)
+      zh-Hant: 對外協定（http/https）
+      zh: 对外协议（http/https）
+      tr: Genel Protokol (http/https)
+  - default: shinyo
+    edit: true
+    envKey: UI_THEME
+    labelEn: UI Theme
+    labelZh: 界面主题
+    required: false
+    type: text
+    label:
+      en: UI Theme
+      es-es: Tema de la interfaz
+      ja: UI テーマ
+      ms: Tema UI
+      pt-br: Tema da interface
+      ru: Тема интерфейса
+      ko: UI 테마
+      zh-Hant: 介面主題
+      zh: 界面主题
+      tr: Arayuz Temasi
+  - default: info
+    edit: true
+    envKey: LOG_LEVEL
+    labelEn: Log Level (error/warn/info)
+    labelZh: 日志级别（error/warn/info）
+    required: false
+    type: text
+    label:
+      en: Log Level (error/warn/info)
+      es-es: Nivel de registro (error/warn/info)
+      ja: ログレベル（error/warn/info）
+      ms: Tahap Log (error/warn/info)
+      pt-br: Nivel de log (error/warn/info)
+      ru: Уровень логов (error/warn/info)
+      ko: 로그 레벨(error/warn/info)
+      zh-Hant: 日誌等級（error/warn/info）
+      zh: 日志级别（error/warn/info）
+      tr: Log Seviyesi (error/warn/info)
+  - default: Asia/Shanghai
+    edit: true
+    envKey: TZ
+    labelEn: Timezone
+    labelZh: 时区
+    required: false
+    type: text
+    label:
+      en: Timezone
+      es-es: Zona horaria
+      ja: タイムゾーン
+      ms: Zon Waktu
+      pt-br: Fuso horario
+      ru: Часовой пояс
+      ko: 시간대
+      zh-Hant: 時區
+      zh: 时区
+      tr: Saat Dilimi

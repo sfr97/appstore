@@ -1,0 +1,39 @@
+additionalProperties:
+  formFields:
+  - default: 8080
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    labelEn: Web UI Port
+    labelZh: 网页端口
+    required: true
+    rule: paramPort
+    type: number
+    label:
+      en: Web UI Port
+      es-es: Puerto web
+      ja: WebUI ポート
+      ms: Port WebUI
+      pt-br: Porta web
+      ru: Порт веб-интерфейса
+      ko: 웹 UI 포트
+      zh-Hant: 網頁埠
+      zh: 网页端口
+      tr: Web Arayuz Portu
+  - default: Asia/Shanghai
+    edit: true
+    envKey: TZ
+    labelEn: Timezone
+    labelZh: 时区
+    required: false
+    type: text
+    label:
+      en: Timezone
+      es-es: Zona horaria
+      ja: タイムゾーン
+      ms: Zon Waktu
+      pt-br: Fuso horario
+      ru: Часовой пояс
+      ko: 시간대
+      zh-Hant: 時區
+      zh: 时区
+      tr: Saat Dilimi

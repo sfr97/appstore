@@ -1,0 +1,36 @@
+services:
+  dozzle:
+    image: ghcr.nju.edu.cn/sfr97/dh-dozzle:v11.6.7
+    # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
+    # Swap the line above for the line below if the mirror is unreachable.
+    # image: ghcr.io/sfr97/dh-dozzle:v11.6.7
+    # Upstream image: amir20/dozzle:v11.6.7
+    container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
+    networks:
+      - 1panel-network
+    ports:
+      - ${PANEL_APP_PORT_HTTP}:8080
+    environment:
+      # Dozzle otherwise sends anonymous usage analytics to Google Analytics.
+      DOZZLE_NO_ANALYTICS: "true"
+      TZ: ${TZ:-Asia/Shanghai}
+      # Optional features are OFF by default. Enable only if you understand the
+      # added risk, and keep the UI off the public internet:
+      #   DOZZLE_ENABLE_ACTIONS=true     # start/stop/restart containers
+      #   DOZZLE_ENABLE_SHELL=true       # open a shell inside containers
+      #   DOZZLE_AUTH_PROVIDER=simple    # built-in login (users db in /data)
+      #   DOZZLE_HOSTNAME=my-server
+      #   DOZZLE_FILTER=label=com.example.app
+      #   DOZZLE_REMOTE_AGENT=192.168.1.10:7007
+    volumes:
+      # Required: Dozzle reads container logs via the Docker socket.
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Dozzle's own user database (for simple auth); persisted so accounts survive.
+      - ./data:/data
+    labels:
+      createdBy: Apps
+
+networks:
+  1panel-network:
+    external: true

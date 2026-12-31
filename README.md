@@ -433,7 +433,7 @@ compose 里通常已带一行注释的国内镜像兜底（`ghcr.nju.edu.cn/...`
 | MoonTV（LunaTV） | `moontv` | 100.1.3 | 增强版影视聚合（双服务，kvrocks） |
 | MoonTV 原版精简 | `moontv-orig` | 4.8.0 | 原版轻量分支（双服务，redis） |
 | ruTorrent BT 下载 | `rutorrent` | 3.10-ls122 | BT 下载客户端 |
-| Dozzle 日志查看 | `dozzle` | 11.5.0 | Docker 容器日志实时查看 |
+| Dozzle 日志查看 | `dozzle` | 11.6.7 | Docker 容器日志实时查看 |
 | Cloudreve 云盘 | `cloudreve-new` | 4.34.0 | 自建镜像 sfr97/Cloudreve-New |
 | Docker Proxy 镜像加速 | `docker-proxy` | 5.1.9 | 多仓库镜像加速 + HubCMD 管理面板（双服务） |
 | magpie AI 编程网关 | `magpie` | 0.1.7195 | 多个 AI 套餐汇成一个网关，给 Claude Code / Codex 等换模型（双端口） |

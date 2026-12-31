@@ -1,0 +1,51 @@
+services:
+  danmu-api:
+    image: ghcr.nju.edu.cn/sfr97/dh-danmu-api:1.23.0
+    # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
+    # Swap the line above for the line below if the mirror is unreachable.
+    # image: ghcr.io/sfr97/dh-danmu-api:1.23.0
+    # Upstream image: logvar/danmu-api:1.23.0
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      # Only the main service port is published. The container also listens on
+      # 5321 for its internal proxy service used when PROXY_URL is configured;
+      # that port is only reached from inside the container and must not be
+      # exposed.
+      - ${PANEL_APP_PORT_HTTP}:9321
+    environment:
+      # Defaults use the ":-" fallback form so an empty form value never
+      # overrides the app's own defaults with an empty string (an empty TOKEN
+      # would otherwise make every API call return 401).
+      # Log timestamps, favorite scheduler and cache rotation use this zone.
+      TZ: ${TZ:-Asia/Shanghai}
+      # Normal API token, also used as the first path segment (/{TOKEN}/api/...).
+      TOKEN: ${TOKEN:-87654321}
+      # Required by the system-management endpoints (env/cache/logs/cookie);
+      # empty keeps system management disabled, which is the safe default.
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      # Ordered list of danmaku sources to query.
+      SOURCE_ORDER: ${SOURCE_ORDER:-douban,360,renren,hanjutv}
+      # Fallback third-party danmaku server.
+      OTHER_SERVER: ${OTHER_SERVER:-https://api.danmu.icu}
+      # Per-IP request limit per minute; 0 disables it.
+      RATE_LIMIT_MAX_REQUESTS: ${RATE_LIMIT_MAX_REQUESTS:-3}
+      # Used to build returned URLs when the reverse proxy strips
+      # X-Forwarded-Proto.
+      DANMU_API_PUBLIC_PROTO: ${DANMU_API_PUBLIC_PROTO:-http}
+      UI_THEME: ${UI_THEME:-shinyo}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      # Persistent cache: search/comment results, favorites, schedules and local
+      # danmaku. Losing this loses favorites and their schedules.
+      - ./data/cache:/app/.cache
+      # Mounting the whole config dir (not just one file) lets the app create
+      # its .env here on first start and hot-reload edits without a restart.
+      - ./data/config:/app/config
+    labels:
+      createdBy: Apps
+networks:
+  1panel-network:
+    external: true
