@@ -1,0 +1,30 @@
+services:
+  lite-plus:
+    image: ghcr.nju.edu.cn/nuomiiiii/lite-plus:0.2.3
+    # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
+    # Swap the line above for the line below if the mirror is unreachable.
+    # image: ghcr.io/nuomiiiii/lite-plus:0.2.3
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      # Admin panel (HTTP). Default listen is 0.0.0.0:28777; only the host port varies.
+      - ${PANEL_APP_PORT_HTTP}:28777
+      # Built-in HTTPS listener (default :37888, disabled until enabled in the admin
+      # panel). Mapped here so turning HTTPS on later does not require recreating the
+      # container. Drop this line if you terminate TLS at a reverse proxy instead.
+      - ${PANEL_APP_PORT_HTTPS}:37888
+    environment:
+      # Log timestamps and scheduled jobs (traffic resets, reports) follow this zone.
+      # LITE_DEPLOYMENT=docker is baked into the image and keeps in-app self-update off.
+      TZ: ${TZ}
+    volumes:
+      # SQLite database, metrics store, themes and generated keys. Back this up before
+      # any upgrade: schema migrations run on first start.
+      - ./data:/app/data
+    labels:
+      createdBy: Apps
+networks:
+  1panel-network:
+    external: true

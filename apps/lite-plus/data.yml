@@ -1,0 +1,33 @@
+name: Lite-Plus
+tags:
+  - "实用工具"
+title: "Lite-Plus 监控与节点管理面板"
+description: "从 Lite 独立出来的自托管监控与节点管理面板：多节点状态与流量监控、入站/出站/路由/订阅管理、主机防火墙，配合 Agent 支持远程终端与文件管理。"
+additionalProperties:
+  key: lite-plus
+  name: Lite-Plus
+  tags:
+    - Tool
+  shortDescZh: "监控与节点管理一体的自托管面板"
+  shortDescEn: "Self-hosted monitoring and node management panel"
+  description:
+    en: "Self-hosted monitoring and node management panel branched from Lite: multi-node status and traffic metrics, inbound/outbound/route/subscription management, host firewall, plus remote terminal and file management through the agent."
+    es-es: "Panel autoalojado de monitorizacion y gestion de nodos derivado de Lite: estado y trafico multinodo, gestion de inbound/outbound/rutas/suscripciones, cortafuegos del host y terminal remoto y gestion de archivos mediante el agente."
+    ja: "Lite から派生したセルフホスト型の監視・ノード管理パネル。複数ノードの状態とトラフィック指標、インバウンド／アウトバウンド／ルーティング／サブスクリプション管理、ホストファイアウォール、エージェント経由のリモートターミナルとファイル管理に対応します。"
+    ms: "Panel pemantauan dan pengurusan nod yang dihos sendiri, terbitan daripada Lite: status dan trafik berbilang nod, pengurusan masuk/keluar/laluan/langganan, firewall hos, serta terminal jauh dan pengurusan fail melalui ejen."
+    pt-br: "Painel auto-hospedado de monitoramento e gestao de nos derivado do Lite: status e trafego multino, gestao de inbound/outbound/rotas/assinaturas, firewall do host e terminal remoto e gestao de arquivos via agente."
+    ru: "Самостоятельно размещаемая панель мониторинга и управления узлами, ответвление Lite: состояние и трафик нескольких узлов, управление inbound/outbound/маршрутами/подписками, межсетевой экран хоста, а также удалённый терминал и работа с файлами через агент."
+    ko: "Lite에서 파생된 자체 호스팅 모니터링 및 노드 관리 패널입니다. 다중 노드 상태와 트래픽 지표, 인바운드/아웃바운드/라우팅/구독 관리, 호스트 방화벽, 에이전트를 통한 원격 터미널과 파일 관리를 지원합니다."
+    zh-Hant: "從 Lite 獨立出來的自架監控與節點管理面板：多節點狀態與流量監控、入站／出站／路由／訂閱管理、主機防火牆，配合 Agent 支援遠端終端與檔案管理。"
+    zh: "从 Lite 独立出来的自托管监控与节点管理面板：多节点状态与流量监控、入站/出站/路由/订阅管理、主机防火墙，配合 Agent 支持远程终端与文件管理。"
+    tr: "Lite'tan turetilen kendi kendine barindirilan izleme ve dugum yonetimi paneli: cok dugumlu durum ve trafik olcutleri, inbound/outbound/rota/abonelik yonetimi, ana makine guvenlik duvari, ajan uzerinden uzak terminal ve dosya yonetimi."
+  type: website
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+    - arm64
+  recommend: 0
+  website: https://github.com/nuomiiiii/Lite-Plus
+  github: https://github.com/nuomiiiii/Lite-Plus
+  document: https://nuomiiiii.github.io/Lite-document/

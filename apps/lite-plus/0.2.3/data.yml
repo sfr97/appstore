@@ -1,0 +1,59 @@
+additionalProperties:
+  formFields:
+  - default: 28777
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    labelEn: Web UI Port
+    labelZh: Web 端口
+    required: true
+    rule: paramPort
+    type: number
+    label:
+      en: Web UI Port
+      es-es: Puerto de la interfaz web
+      ja: Web UI ポート
+      ms: Port Web UI
+      pt-br: Porta da interface web
+      ru: Порт веб-интерфейса
+      ko: 웹 UI 포트
+      zh-Hant: Web 埠
+      zh: Web 端口
+      tr: Web UI Bağlantı Noktası
+  - default: 37888
+    edit: true
+    envKey: PANEL_APP_PORT_HTTPS
+    labelEn: HTTPS Port
+    labelZh: HTTPS 端口
+    required: false
+    rule: paramPort
+    type: number
+    label:
+      en: HTTPS Port
+      es-es: Puerto HTTPS
+      ja: HTTPS ポート
+      ms: Port HTTPS
+      pt-br: Porta HTTPS
+      ru: Порт HTTPS
+      ko: HTTPS 포트
+      zh-Hant: HTTPS 埠
+      zh: HTTPS 端口
+      tr: HTTPS Bağlantı Noktası
+  - default: Asia/Shanghai
+    edit: true
+    envKey: TZ
+    labelEn: Timezone
+    labelZh: 时区
+    required: false
+    rule: paramCommon
+    type: text
+    label:
+      en: Timezone
+      es-es: Zona horaria
+      ja: タイムゾーン
+      ms: Zon Waktu
+      pt-br: Fuso horário
+      ru: Часовой пояс
+      ko: 시간대
+      zh-Hant: 時區
+      zh: 时区
+      tr: Saat Dilimi
