@@ -1,0 +1,34 @@
+name: Home Assistant
+tags:
+  - "实用工具"
+  - "效率工具"
+title: "Home Assistant 智能家居中枢"
+description: "开源的本地智能家居中枢：接入上千种品牌设备与服务，在浏览器里统一控制、编排自动化，全部数据留在自己家里，不依赖厂商云。"
+additionalProperties:
+  key: home-assistant
+  name: Home Assistant
+  tags:
+    - Tool
+  shortDescZh: "本地智能家居中枢：统一接入与控制，自动化编排，数据自持"
+  shortDescEn: "Open-source local smart home hub with unified control and automations"
+  description:
+    en: "Open-source smart home hub that runs entirely on your own hardware. Brings thousands of brands and services into one dashboard, drives automations by time, sensor or presence, and keeps all data and history local instead of in a vendor cloud."
+    es-es: "Central domestica inteligente de codigo abierto que se ejecuta en tu propio hardware. Reune miles de marcas y servicios en un solo panel, ejecuta automatizaciones por hora, sensor o presencia y mantiene todos los datos en local."
+    ja: "自分のハードウェア上で動くオープンソースのスマートホームハブです。数千のブランドやサービスを 1 つのダッシュボードにまとめ、時間・センサー・在宅状況で自動化を実行し、データはすべてローカルに保存します。"
+    ms: "Hab rumah pintar sumber terbuka yang berjalan pada perkakasan anda sendiri. Menggabungkan ribuan jenama dan perkhidmatan dalam satu papan pemuka, menjalankan automasi mengikut masa, sensor atau kehadiran, dan menyimpan semua data secara setempat."
+    pt-br: "Hub de casa inteligente de codigo aberto que roda no seu proprio hardware. Reune milhares de marcas e servicos em um painel unico, executa automacoes por horario, sensor ou presenca e mantem todos os dados localmente."
+    ru: "Открытый хаб умного дома, работающий на вашем оборудовании. Сводит тысячи брендов и сервисов в одну панель, запускает автоматизации по времени, датчикам или присутствию, все данные хранятся локально."
+    ko: "자체 하드웨어에서 동작하는 오픈소스 스마트홈 허브입니다. 수천 개 브랜드와 서비스를 하나의 대시보드로 모으고 시간, 센서, 재실 상태로 자동화를 실행하며 모든 데이터를 로컬에 보관합니다."
+    zh-Hant: "開源的本地智能家居中樞：接入上千種品牌設備與服務，在瀏覽器裡統一控制、編排自動化，全部資料留在家裡，不依賴廠商雲。"
+    zh: "开源的本地智能家居中枢：接入上千种品牌设备与服务，在浏览器里统一控制、编排自动化，全部数据留在自己家里，不依赖厂商云。"
+    tr: "Kendi donaniminizda calisan acik kaynakli akilli ev merkezi. Binlerce marka ve hizmeti tek panelde toplar, zaman/sensor/varlik tetikli otomasyonlar calistirir ve tum verileri yerelde tutar."
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+    - arm64
+  recommend: 0
+  website: https://www.home-assistant.io
+  github: https://github.com/home-assistant/core
+  document: https://www.home-assistant.io/installation/

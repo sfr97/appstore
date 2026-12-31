@@ -1,0 +1,33 @@
+services:
+  home-assistant:
+    # 1Panel substitutes the instance name at install time.
+    container_name: ${CONTAINER_NAME}
+    # Upstream publishes both ghcr.io/home-assistant/home-assistant and this
+    # Docker Hub path with the same tags; "stable" tracks the newest release,
+    # the pinned tag below is the exact build. amd64 + arm64 both available.
+    image: homeassistant/home-assistant:2026.12.4
+    # Mirror target once synced: ghcr.nju.edu.cn/sfr97/dh-home-assistant:2026.12.4
+    restart: unless-stopped
+    ports:
+      # Container listens on 8123 (fixed by the image); only the host side moves.
+      - "${PANEL_APP_PORT_HTTP}:8123"
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+    volumes:
+      # /config holds configuration.yaml, the SQLite recorder database,
+      # integrations and add-on-ish data — everything worth backing up.
+      - ./data:/config
+    labels:
+      createdBy: "Apps"
+
+    networks:
+      - 1panel-network
+
+networks:
+  1panel-network:
+    external: true
+
+# 想让 Home Assistant 自动发现局域网设备（mDNS / SSDP / DHCP 探测）时，
+# 把它改成 host 网络即可：删掉上面的 ports 与 networks 两段，加一行
+#   network_mode  设为 host
+# 此时访问地址变成 http://<服务器IP>:8123，1Panel 表单里的端口不再生效。

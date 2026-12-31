@@ -438,6 +438,7 @@ compose 里通常已带一行注释的国内镜像兜底（`ghcr.nju.edu.cn/...`
 | Docker Proxy 镜像加速 | `docker-proxy` | 5.1.9 | 多仓库镜像加速 + HubCMD 管理面板（双服务） |
 | magpie AI 编程网关 | `magpie` | 0.1.7195 | 多个 AI 套餐汇成一个网关，给 Claude Code / Codex 等换模型（双端口） |
 | Next Whois 域名查询 | `next-whois` | latest | WHOIS/RDAP 查询界面，域名 / IPv4 / IPv6 / ASN / CIDR，八语言 |
+| Home Assistant 智能家居 | `home-assistant` | 2026.12.4 | 本地智能家居中枢，统一接入设备与自动化 |
 | 云朵备份 | `cloudbak` | 2.4.0 | 微信聊天记录自建备份，浏览器查看（上游已停止维护） |
 | IPTV API 直播源 | `iptv-api` | 3.1.0 | 自动采集测速筛选直播源，生成 m3u/txt 播放列表 |
 | NginxPulse 日志分析 | `nginxpulse` | 1.6.26 | Nginx 访问日志分析：PV/UV、地区、爬虫、慢请求 |
