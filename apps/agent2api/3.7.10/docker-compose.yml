@@ -1,0 +1,31 @@
+services:
+  agent2api:
+    # The instance name is substituted by 1Panel at install time, so several
+    # instances can coexist on one host.
+    container_name: ${CONTAINER_NAME}
+    # Pinned to the release tag; the upstream publishes amd64 + arm64.
+    image: aimodcc/agent2api:3.7.10
+    # Mirror target once synced: ghcr.nju.edu.cn/sfr97/dh-agent2api:3.7.10
+    # (swap it in for the line above if Docker Hub is unreachable)
+    restart: unless-stopped
+    ports:
+      # Panel and gateway share this single port (3065 inside the container).
+      - "${PANEL_APP_PORT_HTTP}:3065"
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      # Optional hardening: serve the panel only under a secret path
+      # (6-64 chars, letters / digits / - / _). Fill it in the app's
+      # "Parameters" page and recreate the container to enable it:
+      #   AGENT2API_PANEL_ENTRY: my-panel-8a3f
+    volumes:
+      # Database, provider credentials, logs and backups all live here.
+      - ./data:/data
+    labels:
+      createdBy: "Apps"
+
+    networks:
+      - 1panel-network
+
+networks:
+  1panel-network:
+    external: true

@@ -1,0 +1,34 @@
+name: Agent2API
+tags:
+  - "实用工具"
+  - "开发工具"
+title: "Agent2API AI 路由网关"
+description: "把自建的 AI 提供商接成一个统一的 OpenAI / Anthropic 兼容接口：集中管理账号选路、模型映射、网关密钥与请求报表，还能接管本机 Agent 客户端配置。"
+additionalProperties:
+  key: agent2api
+  name: Agent2API
+  tags:
+    - Tool
+  shortDescZh: "AI 路由网关：多个提供商统一接口、模型映射、网关密钥与请求报表"
+  shortDescEn: "AI routing gateway: one compatible endpoint for many providers, with model mapping, gateway keys and reports"
+  description:
+    en: "Agent2API is an AI routing gateway. It puts self-hosted AI providers behind one OpenAI / Anthropic compatible endpoint, with per-account routing priority, load balancing, session stickiness and failover, model mapping and alias groups, scoped gateway keys, and a request report with success rate, token usage, cache hit ratio and a 365-day heatmap. The web panel also manages outbound proxies and can take over local agent client configuration."
+    es-es: "Agent2API es una puerta de enlace de enrutamiento de IA. Coloca los proveedores de IA autoalojados detras de un unico endpoint compatible con OpenAI y Anthropic, con prioridad de cuentas, balanceo de carga, afinidad de sesion y conmutacion por error, mapeo de modelos y grupos de alias, claves de pasarela con permisos y un informe de solicitudes con tasa de exito, consumo de tokens, aciertos de cache y mapa de calor de 365 dias. El panel web tambien gestiona proxies de salida y la configuracion de clientes agente locales."
+    ja: "Agent2API は AI ルーティングゲートウェイです。自前の AI プロバイダーを OpenAI / Anthropic 互換の単一エンドポイントにまとめ、アカウントの優先順位・負荷分散・セッション固定・フェイルオーバー、モデルマッピングとエイリアスグループ、権限を分けたゲートウェイキー、成功率・トークン消費・キャッシュヒット率・365 日ヒートマップ付きのリクエストレポートを提供します。Web パネルでは送信プロキシやローカルエージェントクライアントの設定も管理できます。"
+    ms: "Agent2API ialah gerbang penghalaan AI. Ia meletakkan pembekal AI kendiri di belakang satu titik akhir serasi OpenAI / Anthropic, dengan keutamaan akaun, pengimbangan beban, lekatan sesi dan pemfailan semula, pemetaan model dan kumpulan alias, kunci gerbang berasingan skop, serta laporan permintaan dengan kadar kejayaan, penggunaan token, nisbah hentaman cache dan peta haba 365 hari. Panel web turut mengurus proksi keluar dan konfigurasi klien agen setempat."
+    pt-br: "Agent2API e um gateway de roteamento de IA. Ele coloca provedores de IA auto-hospedados atras de um unico endpoint compativel com OpenAI / Anthropic, com prioridade de contas, balanceamento de carga, afinidade de sessao e failover, mapeamento de modelos e grupos de alias, chaves de gateway com escopo e um relatorio de requisicoes com taxa de sucesso, consumo de tokens, acertos de cache e mapa de calor de 365 dias. O painel web tambem gerencia proxies de saida e a configuracao de clientes agente locais."
+    ru: "Agent2API — это шлюз маршрутизации ИИ. Он объединяет собственные ИИ-провайдеры за одним совместимым с OpenAI и Anthropic эндпоинтом: приоритеты аккаунтов, балансировка нагрузки, привязка сессий и переключение при сбоях, сопоставление моделей и группы псевдонимов, ключи шлюза с разграничением прав, а также отчёт по запросам с долей успеха, расходом токенов, попаданиями в кэш и тепловой картой за 365 дней. Панель также управляет исходящими прокси и конфигурацией локальных агент-клиентов."
+    ko: "Agent2API는 AI 라우팅 게이트웨이입니다. 자체 구축한 AI 공급자를 OpenAI / Anthropic 호환 단일 엔드포인트 뒤에 모으고, 계정 우선순위, 부하 분산, 세션 고정과 장애 전환, 모델 매핑과 별칭 그룹, 권한이 나뉜 게이트웨이 키, 성공률·토큰 사용량·캐시 적중률·365일 히트맵이 포함된 요청 보고서를 제공합니다. 웹 패널에서 아웃바운드 프록시와 로컬 에이전트 클라이언트 설정도 관리할 수 있습니다."
+    zh-Hant: "把自建的 AI 提供商接成一個統一的 OpenAI / Anthropic 相容介面：集中管理帳號選路、模型映射、閘道金鑰與請求報表，還能接管本機 Agent 用戶端設定。"
+    zh: "把自建的 AI 提供商接成一个统一的 OpenAI / Anthropic 兼容接口：集中管理账号选路、模型映射、网关密钥与请求报表，还能接管本机 Agent 客户端配置。"
+    tr: "Agent2API bir yapay zeka yonlendirme gecididir. Kendi barindirdiginiz yapay zeka saglayicilarini OpenAI ve Anthropic uyumlu tek bir uca baglar; hesap oncelikleri, yuk dengeleme, oturum sabitleme ve hata devri, model eslestirme ve takma ad gruplari, kapsamli gecit anahtarlari ile basari orani, token tuketimi, onbellek isabet orani ve 365 gunluk isi haritasi iceren istek raporlari sunar. Web paneli giden vekil sunuculari ve yerel ajan istemci yapilandirmasini da yonetir."
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+    - arm64
+  recommend: 0
+  website: https://agent2api.dev
+  github: https://github.com/aimod-cc/Agent2API
+  document: https://agent2api.dev/docs

@@ -1,0 +1,39 @@
+additionalProperties:
+  formFields:
+  - default: 3065
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    labelEn: "Panel / Gateway Port (3065 in container)"
+    labelZh: "面板与网关端口（容器内 3065）"
+    required: true
+    rule: paramPort
+    type: number
+    label:
+      en: "Panel / Gateway Port (3065 in container)"
+      es-es: "Puerto del panel y la puerta de enlace (3065 en el contenedor)"
+      ja: "パネル / ゲートウェイポート（コンテナ内 3065）"
+      ms: "Port Panel / Gerbang (3065 dalam kontena)"
+      pt-br: "Porta do painel / gateway (3065 no conteiner)"
+      ru: "Порт панели и шлюза (3065 в контейнере)"
+      ko: "패널 / 게이트웨이 포트(컨테이너 내 3065)"
+      zh-Hant: "面板與閘道埠（容器內 3065）"
+      zh: "面板与网关端口（容器内 3065）"
+      tr: "Panel / Gecit Portu (konteynerde 3065)"
+  - default: "Asia/Shanghai"
+    edit: true
+    envKey: TZ
+    labelEn: "Timezone"
+    labelZh: "时区"
+    required: false
+    type: text
+    label:
+      en: "Timezone"
+      es-es: "Zona horaria"
+      ja: "タイムゾーン"
+      ms: "Zon masa"
+      pt-br: "Fuso horario"
+      ru: "Часовой пояс"
+      ko: "시간대"
+      zh-Hant: "時區"
+      zh: "时区"
+      tr: "Saat dilimi"

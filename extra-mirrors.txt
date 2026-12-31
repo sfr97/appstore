@@ -304,3 +304,6 @@ programzmh/next-whois-ui:latest|dh-next-whois:latest
 
 # home-assistant
 homeassistant/home-assistant:2026.12.4|dh-home-assistant:2026.12.4
+
+# agent2api
+aimodcc/agent2api:3.7.10|dh-agent2api:3.7.10
