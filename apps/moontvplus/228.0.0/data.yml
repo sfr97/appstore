@@ -1,0 +1,75 @@
+additionalProperties:
+  formFields:
+  - default: 3000
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    labelEn: Port
+    labelZh: 端口
+    required: true
+    rule: paramPort
+    type: number
+    label:
+      en: Port
+      es-es: Puerto
+      ja: ポート
+      ms: Port
+      pt-br: Porta
+      ru: Порт
+      ko: 포트
+      zh-Hant: 埠
+      zh: 端口
+      tr: Bağlantı Noktası
+  - default: admin
+    edit: true
+    envKey: USERNAME
+    labelEn: Admin Username
+    labelZh: 管理员账号
+    required: true
+    type: text
+    label:
+      en: Admin Username
+      es-es: Usuario administrador
+      ja: 管理者ユーザー名
+      ms: Nama Pengguna Admin
+      pt-br: Usuario administrador
+      ru: Имя администратора
+      ko: 관리자 사용자 이름
+      zh-Hant: 管理員帳號
+      zh: 管理员账号
+      tr: Yonetici Kullanici Adi
+  - default: ''
+    edit: true
+    envKey: PASSWORD
+    labelEn: Admin Password
+    labelZh: 管理员密码
+    required: true
+    type: password
+    label:
+      en: Admin Password
+      es-es: Contrasena del administrador
+      ja: 管理者パスワード
+      ms: Kata Laluan Admin
+      pt-br: Senha do administrador
+      ru: Пароль администратора
+      ko: 관리자 비밀번호
+      zh-Hant: 管理員密碼
+      zh: 管理员密码
+      tr: Yonetici Sifresi
+  - default: Asia/Shanghai
+    edit: true
+    envKey: TZ
+    labelEn: Timezone
+    labelZh: 时区
+    required: false
+    type: text
+    label:
+      en: Timezone
+      es-es: Zona horaria
+      ja: タイムゾーン
+      ms: Zon Waktu
+      pt-br: Fuso horario
+      ru: Часовой пояс
+      ko: 시간대
+      zh-Hant: 時區
+      zh: 时区
+      tr: Saat Dilimi

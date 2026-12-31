@@ -1,0 +1,53 @@
+services:
+  radar:
+    container_name: ${CONTAINER_NAME}
+    # Docker Hub tags: latest, v1.1.14, or a git short SHA.
+    image: ghcr.nju.edu.cn/sfr97/dh-freebie-radar:v1.17.0
+    # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
+    # Swap the line above for the line below if the mirror is unreachable.
+    # image: ghcr.io/sfr97/dh-freebie-radar:v1.17.0
+    # Upstream image: zichuanlan/freebie-radar:v1.17.0
+    restart: unless-stopped
+    # Upstream caps the process at 2GB/192MB heap; 256m keeps the collector
+    # honest and matches the official docker-compose.yml.
+    mem_limit: 256m
+    ports:
+      # Upstream publishes on 127.0.0.1 so the port is never public. 1Panel's
+      # UI needs it reachable, so bind all interfaces and let the panel
+      # firewall / reverse proxy decide. To restore the upstream default,
+      # change 0.0.0.0 below back to 127.0.0.1.
+      - 0.0.0.0:${PANEL_APP_PORT_HTTP}:8788
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      PORT: "8788"
+      HOST: "0.0.0.0"
+      DATABASE_PATH: /data/radar.db
+      # Admin password for the management area (push / AI / source ops).
+      # Empty leaves the admin area locked on public deployments.
+      ADMIN_TOKEN: ${ADMIN_TOKEN}
+    volumes:
+      # SQLite database plus any state. Upstream mounts this at /data.
+      - ./data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8788/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - 1panel-network
+    labels:
+      createdBy: Apps
+
+networks:
+  1panel-network:
+    external: true

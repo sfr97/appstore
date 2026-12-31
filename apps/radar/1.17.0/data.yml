@@ -1,0 +1,58 @@
+additionalProperties:
+  formFields:
+  - default: 8788
+    edit: true
+    envKey: PANEL_APP_PORT_HTTP
+    labelEn: Web UI Port (8788 in container)
+    labelZh: 网页端口（容器内 8788）
+    required: true
+    rule: paramPort
+    type: number
+    label:
+      en: Web UI Port (8788 in container)
+      es-es: Puerto de la interfaz web (8788 en el contenedor)
+      ja: Web UI ポート（コンテナ内 8788）
+      ms: Port UI Web (8788 dalam kontena)
+      pt-br: Porta da interface web (8788 no conteiner)
+      ru: Порт веб-интерфейса (8788 в контейнере)
+      ko: 웹 UI 포트(컨테이너 내 8788)
+      zh-Hant: 網頁埠（容器內 8788）
+      zh: 网页端口（容器内 8788）
+      tr: Web Arayuz Portu (konteynerde 8788)
+  - default: ""
+    edit: true
+    envKey: ADMIN_TOKEN
+    labelEn: Admin token (management area password)
+    labelZh: 管理密码（后台管理区口令）
+    required: false
+    rule: paramCommon
+    type: text
+    label:
+      en: Admin token (management area password)
+      es-es: Token de administracion (contrasena del area de gestion)
+      ja: 管理者トークン（管理エリアのパスワード）
+      ms: Token pentadbir (kata laluan kawasan pengurusan)
+      pt-br: Token de administracao (senha da area de gestao)
+      ru: Токен администратора (пароль области управления)
+      ko: 관리자 토큰(관리 영역 비밀번호)
+      zh-Hant: 管理密碼（後台管理區口令）
+      zh: 管理密码（后台管理区口令）
+      tr: Yonetici belirteci (yonetim alani sifresi)
+  - default: Asia/Shanghai
+    edit: true
+    envKey: TZ
+    labelEn: Timezone
+    labelZh: 时区
+    required: false
+    type: text
+    label:
+      en: Timezone
+      es-es: Zona horaria
+      ja: タイムゾーン
+      ms: Zon Waktu
+      pt-br: Fuso horario
+      ru: Часовой пояс
+      ko: 시간대
+      zh-Hant: 時區
+      zh: 时区
+      tr: Saat Dilimi

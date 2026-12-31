@@ -428,7 +428,7 @@ compose 里通常已带一行注释的国内镜像兜底（`ghcr.nju.edu.cn/...`
 | FastNet 网络诊断 | `fastnet` | latest | 浏览器端网络体检、NAT/IPv6 检测、测速 |
 | Pixhelf 相册 | `pixhelf` | 0.3.6 | Rust 自建相册，中文搜索 + 以图搜图 |
 | VideoX 聚合视频 | `videox` | 2.1.1 | 多源视频聚合 + 网盘媒体库 |
-| MoonTVPlus 影视聚合 | `moontvplus` | 227.1.0 | 多源搜索 + 超分 + 弹幕 + 观影室（双服务） |
+| MoonTVPlus 影视聚合 | `moontvplus` | 228.0.0 | 多源搜索 + 超分 + 弹幕 + 观影室（双服务） |
 | DecoTV 影视聚合 | `decotv` | 1.5.0 | 多音轨 + 投屏 + 私人影库（双服务） |
 | MoonTV（LunaTV） | `moontv` | 100.1.3 | 增强版影视聚合（双服务，kvrocks） |
 | MoonTV 原版精简 | `moontv-orig` | 4.8.0 | 原版轻量分支（双服务，redis） |

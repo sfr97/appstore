@@ -1,0 +1,60 @@
+services:
+  moontv-core:
+    image: ghcr.nju.edu.cn/mtvpls/moontvplus:v228.0.0
+    # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
+    # Swap the line above for the line below if the mirror is unreachable.
+    # image: ghcr.io/mtvpls/moontvplus:v228.0.0
+    container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
+    networks:
+      - 1panel-network
+    ports:
+      - ${PANEL_APP_PORT_HTTP}:3000
+    environment:
+      # Both required by upstream (no defaults). Set a strong password.
+      USERNAME: ${USERNAME}
+      PASSWORD: ${PASSWORD}
+      # Storage backend this stack provisions. Keep as redis to use the bundled store.
+      NEXT_PUBLIC_STORAGE_TYPE: redis
+      # Points at the bundled redis service; the suffix ${CONTAINER_NAME}-moontv-redis
+      # matches the container_name the generator assigns to the redis service, so
+      # multiple instances installed side by side do not collide.
+      REDIS_URL: redis://${CONTAINER_NAME}-moontv-redis:6379
+      TZ: ${TZ:-Asia/Shanghai}
+      # Watch room enabled with the built-in server, as in the supplied compose.
+      WATCH_ROOM_ENABLED: "true"
+      WATCH_ROOM_SERVER_TYPE: internal
+      NEXT_PUBLIC_VOICE_CHAT_STRATEGY: webrtc-fallback
+    depends_on:
+      moontv-redis:
+        condition: service_healthy
+    labels:
+      createdBy: Apps
+
+  moontv-redis:
+    image: redis:7-alpine
+    container_name: ${CONTAINER_NAME}-moontv-redis
+    restart: unless-stopped
+    networks:
+      - 1panel-network
+    volumes:
+      # AOF persistence. Without it, play records and favorites are lost on restart.
+      - ./data:/data
+    command:
+      - redis-server
+      - "--appendonly"
+      - "yes"
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    labels:
+      createdBy: Apps
+
+networks:
+  1panel-network:
+    external: true
