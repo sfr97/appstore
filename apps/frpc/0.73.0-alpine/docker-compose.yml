@@ -1,0 +1,33 @@
+services:
+  frpc:
+    # Mirror synced from Docker Hub snowdreamtech/frpc into ghcr.io/sfr97/dh-frpc.
+    image: ghcr.nju.edu.cn/sfr97/dh-frpc:0.73.0-alpine
+    # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
+    # Swap the line above for the line below if the mirror is unreachable.
+    # image: ghcr.io/sfr97/dh-frpc:0.73.0-alpine
+    # Upstream image: snowdreamtech/frpc:0.73.0-alpine
+    container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
+    networks:
+      - 1panel-network
+    # frpc only dials out, so it publishes no ports. Proxies are defined in data/frpc.toml.
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      # Consumed by the {{ .Envs.* }} placeholders in data/frpc.toml.
+      FRPC_SERVER_ADDR: ${FRPC_SERVER_ADDR}
+      FRPC_SERVER_PORT: ${FRPC_SERVER_PORT}
+      FRPC_TOKEN: ${FRPC_TOKEN}
+    # Lets a proxy target a service running on the docker host: use
+    # localIP = "host.docker.internal" instead of 127.0.0.1.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Rendered by the frp binary itself at startup (pkg/config/load.go: RenderWithTemplate).
+      - ./data/frpc.toml:/etc/frp/frpc.toml
+      - ./data/ssl:/etc/frp/ssl
+    labels:
+      createdBy: Apps
+
+networks:
+  1panel-network:
+    external: true

@@ -446,6 +446,8 @@ compose 里通常已带一行注释的国内镜像兜底（`ghcr.nju.edu.cn/...`
 | MediaGo 视频下载 | `mediago` | 3.6.0 | 浏览器里的视频下载面板（yt-dlp 上千站点 + m3u8 嗅探 + 下载后转码） |
 | 百度网盘 | `baidunetdisk` | latest | 浏览器里的百度网盘客户端（VNC 桌面，下载落宿主机目录） |
 | 迅雷 | `xunlei` | 3.20.2 / 4.0.0-beta | 远程迅雷下载，网页或用迅雷客户端接管 |
+| frps 内网穿透服务端 | `frps` | 0.73.0-alpine | frp 服务端，内置 Dashboard，端口与密钥可在表单改 |
+| frpc 内网穿透客户端 | `frpc` | 0.73.0-alpine | frp 客户端，隧道规则写在 data/frpc.toml |
 | 其他 | `3x-ui` `danmu-api` `fluxdown` `ghproxy` `hubproxy` `komari` `lite` `lite-plus` `litepan` `oneimg` `pansou` `taosync` `tyopen` | 见各自目录 | — |
 
 > 表中的「版本」是撰写时的最新版本。仓库每周一 05:30 自动同步上游新版本，

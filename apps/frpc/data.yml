@@ -1,0 +1,33 @@
+name: frpc
+tags:
+  - "网络工具"
+title: "frpc 内网穿透客户端"
+description: "frp 反向代理的客户端。运行在没有公网 IP 的内网机器上，主动连接 frps 服务端，把本机或局域网内的服务通过隧道映射到服务端，供外网访问。支持 TCP/UDP/HTTP/HTTPS 与 P2P 穿透。"
+additionalProperties:
+  key: frpc
+  name: frpc
+  tags:
+    - Network
+  shortDescZh: "frp 客户端：把内网服务连到 frps 服务端"
+  shortDescEn: "frp client: connect internal services to an frps server"
+  description:
+    en: "Client side of frp, a fast reverse proxy. Runs on a machine without a public IP, dials the frps server and exposes local or LAN services through tunnels so they can be reached from the internet. Supports TCP/UDP/HTTP/HTTPS and P2P tunnelling. Mirror: snowdreamtech/frpc (frp 0.73.0, Alpine). Server address, port and token are set in the app form; tunnel definitions are edited in data/frpc.toml under the install directory."
+    es-es: "Lado cliente de frp, un proxy inverso rapido. Se ejecuta en una maquina sin IP publica, se conecta al servidor frps y publica servicios locales o de la LAN mediante tuneles accesibles desde Internet. Admite TCP/UDP/HTTP/HTTPS y tuneles P2P. Imagen: snowdreamtech/frpc (frp 0.73.0, Alpine). La direccion del servidor, el puerto y el token se definen en el formulario; los tuneles se editan en data/frpc.toml."
+    ja: "frp リバースプロキシのクライアント側です。グローバル IP を持たないマシンで動作し、frps サーバーへ接続して、ローカルまたは LAN 内のサービスをトンネル経由でインターネットから利用できるようにします。TCP/UDP/HTTP/HTTPS と P2P トンネルに対応します。イメージは snowdreamtech/frpc(frp 0.73.0、Alpine)。サーバーアドレス、ポート、トークンはアプリのフォームで設定し、トンネル定義は data/frpc.toml で編集します。"
+    ms: "Bahagian klien frp, proksi songsang yang pantas. Berjalan pada mesin tanpa IP awam, menghubungi pelayan frps dan mendedahkan perkhidmatan tempatan atau LAN melalui terowong supaya boleh dicapai dari internet. Menyokong TCP/UDP/HTTP/HTTPS dan terowong P2P. Imej: snowdreamtech/frpc (frp 0.73.0, Alpine). Alamat pelayan, port dan token ditetapkan dalam borang aplikasi; definisi terowong diedit dalam data/frpc.toml."
+    pt-br: "Lado cliente do frp, um proxy reverso rapido. Roda em uma maquina sem IP publico, conecta-se ao servidor frps e publica servicos locais ou da LAN por tuneis acessiveis pela internet. Suporta TCP/UDP/HTTP/HTTPS e tuneis P2P. Imagem: snowdreamtech/frpc (frp 0.73.0, Alpine). Endereco do servidor, porta e token sao definidos no formulario; os tuneis sao editados em data/frpc.toml."
+    ru: "Клиентская часть frp — быстрого обратного прокси. Работает на машине без публичного IP, подключается к серверу frps и публикует локальные или LAN-сервисы через туннели, доступные из интернета. Поддерживаются TCP/UDP/HTTP/HTTPS и P2P-туннели. Образ: snowdreamtech/frpc (frp 0.73.0, Alpine). Адрес сервера, порт и токен задаются в форме приложения; туннели настраиваются в data/frpc.toml."
+    ko: "frp 리버스 프록시의 클라이언트 측입니다. 공인 IP가 없는 머신에서 실행되어 frps 서버에 접속하고, 로컬 또는 LAN 서비스를 터널로 인터넷에 노출합니다. TCP/UDP/HTTP/HTTPS 와 P2P 터널을 지원합니다. 이미지: snowdreamtech/frpc (frp 0.73.0, Alpine). 서버 주소, 포트, 토큰은 앱 양식에서 설정하고 터널 정의는 data/frpc.toml 에서 편집합니다."
+    zh-Hant: "frp 反向代理的用戶端。在沒有公網 IP 的內網機器上執行，主動連線 frps 伺服端，把本機或區域網內的服務透過通道對應到伺服端，供外網存取。支援 TCP/UDP/HTTP/HTTPS 與 P2P 穿透。映像：snowdreamtech/frpc（frp 0.73.0，Alpine）。服務端位址、連接埠與金鑰在應用表單設定，通道規則在 data/frpc.toml 編輯。"
+    zh: "frp 反向代理的客户端。运行在没有公网 IP 的内网机器上，主动连接 frps 服务端，把本机或局域网内的服务通过隧道映射到服务端，供外网访问。支持 TCP/UDP/HTTP/HTTPS 与 P2P 穿透。镜像：snowdreamtech/frpc（frp 0.73.0，Alpine）。服务端地址、端口与密钥在应用表单设定，隧道规则在 data/frpc.toml 编辑。"
+    tr: "Hizli bir ters proxy olan frp'nin istemci tarafi. Genel IP adresi olmayan bir makinede calisir, frps sunucusuna baglanir ve yerel veya LAN servislerini tuneller araciligiyla internete acar. TCP/UDP/HTTP/HTTPS ve P2P tunellerini destekler. Imaj: snowdreamtech/frpc (frp 0.73.0, Alpine). Sunucu adresi, port ve token uygulama formundan ayarlanir; tunel tanimlari data/frpc.toml dosyasinda duzenlenir."
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+    - arm64
+  recommend: 0
+  website: https://gofrp.org
+  github: https://github.com/fatedier/frp
+  document: https://gofrp.org/zh-cn/docs/

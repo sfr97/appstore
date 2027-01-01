@@ -1,0 +1,33 @@
+name: frps
+tags:
+  - "网络工具"
+title: "frps 内网穿透服务端"
+description: "frp 反向代理的服务端。部署在带公网 IP 的机器上，接收 frpc 客户端连接，把内网服务按端口或域名转发到公网；自带 Dashboard 管理界面，支持 TCP/UDP/HTTP/HTTPS、TLS 强制加密与虚拟主机路由。"
+additionalProperties:
+  key: frps
+  name: frps
+  tags:
+    - Network
+  shortDescZh: "frp 服务端：把内网服务穿透到公网，自带 Dashboard"
+  shortDescEn: "frp server: expose internal services to the internet, with a built-in dashboard"
+  description:
+    en: "Server side of frp, a fast reverse proxy. Run it on a host with a public IP: it accepts connections from frpc clients and forwards internal services to the internet by port or domain. Comes with a built-in dashboard and supports TCP/UDP/HTTP/HTTPS forwarding, forced TLS and virtual-host routing. Mirror: snowdreamtech/frps (frp 0.73.0, Alpine). Config lives in data/frps.toml under the install directory; ports and tokens are editable in the app form."
+    es-es: "Lado servidor de frp, un proxy inverso rapido. Se ejecuta en un host con IP publica: acepta conexiones de los clientes frpc y publica servicios internos en Internet por puerto o dominio. Incluye panel de administracion y admite reenvio TCP/UDP/HTTP/HTTPS, TLS forzado y enrutamiento por host virtual. Imagen: snowdreamtech/frps (frp 0.73.0, Alpine). La configuracion esta en data/frps.toml dentro del directorio de instalacion; los puertos y el token se editan en el formulario."
+    ja: "frp リバースプロキシのサーバー側です。グローバル IP を持つホストで実行し、frpc クライアントからの接続を受けて、社内サービスをポートやドメイン単位でインターネットへ公開します。ダッシュボードを内蔵し、TCP/UDP/HTTP/HTTPS 転送、TLS 強制、バーチャルホストによる振り分けに対応します。イメージは snowdreamtech/frps(frp 0.73.0、Alpine)。設定ファイルはインストール先の data/frps.toml にあり、ポートとトークンはアプリのフォームから変更できます。"
+    ms: "Bahagian pelayan frp, proksi songsang yang pantas. Jalankan pada hos dengan IP awam: ia menerima sambungan daripada klien frpc dan mendedahkan perkhidmatan dalaman ke internet mengikut port atau domain. Dilengkapi papan pemuka terbina dan menyokong pemajuan TCP/UDP/HTTP/HTTPS, TLS paksa serta penghalaan hos maya. Imej: snowdreamtech/frps (frp 0.73.0, Alpine). Konfigurasi berada di data/frps.toml dalam direktori pemasangan; port dan token boleh diubah dalam borang aplikasi."
+    pt-br: "Lado servidor do frp, um proxy reverso rapido. Execute em um host com IP publico: ele aceita conexoes dos clientes frpc e publica servicos internos na internet por porta ou dominio. Vem com painel de administracao embutido e suporta encaminhamento TCP/UDP/HTTP/HTTPS, TLS forcado e roteamento por host virtual. Imagem: snowdreamtech/frps (frp 0.73.0, Alpine). A configuracao fica em data/frps.toml no diretorio de instalacao; portas e token sao editaveis no formulario do app."
+    ru: "Серверная часть frp — быстрого обратного прокси. Запускается на хосте с публичным IP, принимает подключения клиентов frpc и публикует внутренние сервисы в интернет по порту или домену. Есть встроенная панель управления; поддерживаются TCP/UDP/HTTP/HTTPS, принудительный TLS и маршрутизация по виртуальным хостам. Образ: snowdreamtech/frps (frp 0.73.0, Alpine). Конфигурация находится в data/frps.toml в каталоге установки; порты и токен задаются в форме приложения."
+    ko: "frp 리버스 프록시의 서버 측입니다. 공인 IP가 있는 호스트에서 실행되어 frpc 클라이언트의 연결을 받고, 내부 서비스를 포트나 도메인 단위로 인터넷에 노출합니다. 대시보드가 내장되어 있으며 TCP/UDP/HTTP/HTTPS 포워딩, TLS 강제, 가상 호스트 라우팅을 지원합니다. 이미지: snowdreamtech/frps (frp 0.73.0, Alpine). 설정 파일은 설치 디렉터리의 data/frps.toml 이며, 포트와 토큰은 앱 양식에서 수정할 수 있습니다."
+    zh-Hant: "frp 反向代理的伺服端。部署在具備公網 IP 的機器上，接收 frpc 用戶端連線，把內網服務依連接埠或網域轉發到公網；內建 Dashboard 管理介面，支援 TCP/UDP/HTTP/HTTPS、TLS 強制加密與虛擬主機路由。映像：snowdreamtech/frps（frp 0.73.0，Alpine）。設定檔位於安裝目錄的 data/frps.toml，連接埠與金鑰可在應用表單中修改。"
+    zh: "frp 反向代理的服务端。部署在带公网 IP 的机器上，接收 frpc 客户端连接，把内网服务按端口或域名转发到公网；自带 Dashboard 管理界面，支持 TCP/UDP/HTTP/HTTPS、TLS 强制加密与虚拟主机路由。镜像：snowdreamtech/frps（frp 0.73.0，Alpine）。配置文件在安装目录的 data/frps.toml，端口与密钥可在应用表单中修改。"
+    tr: "Hizli bir ters proxy olan frp'nin sunucu tarafi. Genel IP adresine sahip bir makinede calistirin: frpc istemcilerinden gelen baglantilari kabul eder ve ic servisleri port veya alan adi ile internete acar. Yerlesik kontrol paneli ile TCP/UDP/HTTP/HTTPS yonlendirme, zorunlu TLS ve sanal ana makine yonlendirmesini destekler. Imaj: snowdreamtech/frps (frp 0.73.0, Alpine). Yapilandirma kurulum dizinindeki data/frps.toml dosyasindadir; portlar ve token uygulama formundan duzenlenebilir."
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+    - arm64
+  recommend: 0
+  website: https://gofrp.org
+  github: https://github.com/fatedier/frp
+  document: https://gofrp.org/zh-cn/docs/

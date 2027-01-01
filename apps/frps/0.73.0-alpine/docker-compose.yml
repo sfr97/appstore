@@ -1,0 +1,39 @@
+services:
+  frps:
+    # Mirror synced from Docker Hub snowdreamtech/frps into ghcr.io/sfr97/dh-frps.
+    image: ghcr.nju.edu.cn/sfr97/dh-frps:0.73.0-alpine
+    # Nanjing University mirror (ghcr.nju.edu.cn) — fastest inside mainland China.
+    # Swap the line above for the line below if the mirror is unreachable.
+    # image: ghcr.io/sfr97/dh-frps:0.73.0-alpine
+    # Upstream image: snowdreamtech/frps:0.73.0-alpine
+    container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
+    networks:
+      - 1panel-network
+    ports:
+      # bindPort — frpc connects here. The container listens on the same number it is
+      # published on, because data/frps.toml renders bindPort from this form value.
+      - ${PANEL_APP_PORT_SERVICE}:${PANEL_APP_PORT_SERVICE}
+      # QUIC transport uses UDP on quicBindPort, which defaults to bindPort.
+      - ${PANEL_APP_PORT_SERVICE}:${PANEL_APP_PORT_SERVICE}/udp
+      # Dashboard / admin UI.
+      - ${PANEL_APP_PORT_HTTP}:${PANEL_APP_PORT_HTTP}
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      # Consumed by the {{ .Envs.* }} placeholders in data/frps.toml.
+      FRPS_BIND_PORT: ${PANEL_APP_PORT_SERVICE}
+      FRPS_DASHBOARD_PORT: ${PANEL_APP_PORT_HTTP}
+      FRPS_DASHBOARD_USER: ${FRPS_DASHBOARD_USER}
+      FRPS_DASHBOARD_PASS: ${FRPS_DASHBOARD_PASS}
+      FRPS_TOKEN: ${FRPS_TOKEN}
+    volumes:
+      # Rendered by the frp binary itself at startup (pkg/config/load.go: RenderWithTemplate).
+      - ./data/frps.toml:/etc/frp/frps.toml
+      # Drop TLS certs for the HTTPS vhost / dashboard here.
+      - ./data/ssl:/etc/frp/ssl
+    labels:
+      createdBy: Apps
+
+networks:
+  1panel-network:
+    external: true

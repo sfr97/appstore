@@ -1,0 +1,75 @@
+additionalProperties:
+  formFields:
+  - default: 127.0.0.1
+    edit: true
+    envKey: FRPC_SERVER_ADDR
+    labelEn: frps Server Address
+    labelZh: frps 服务端地址
+    required: true
+    type: text
+    label:
+      en: frps Server Address
+      es-es: Direccion del servidor frps
+      ja: frps サーバーアドレス
+      ms: Alamat Pelayan frps
+      pt-br: Endereco do servidor frps
+      ru: Адрес сервера frps
+      ko: frps 서버 주소
+      zh-Hant: frps 伺服端位址
+      zh: frps 服务端地址
+      tr: frps Sunucu Adresi
+  - default: 7000
+    edit: true
+    envKey: FRPC_SERVER_PORT
+    labelEn: frps Server Port (7000)
+    labelZh: frps 服务端端口（7000）
+    required: true
+    rule: paramPort
+    type: number
+    label:
+      en: frps Server Port (7000)
+      es-es: Puerto del servidor frps (7000)
+      ja: frps サーバーポート（7000）
+      ms: Port Pelayan frps (7000)
+      pt-br: Porta do servidor frps (7000)
+      ru: Порт сервера frps (7000)
+      ko: frps 서버 포트 (7000)
+      zh-Hant: frps 伺服端埠（7000）
+      zh: frps 服务端端口（7000）
+      tr: frps Sunucu Portu (7000)
+  - default: change-me-frp-token
+    edit: true
+    envKey: FRPC_TOKEN
+    labelEn: Auth Token (must match frps)
+    labelZh: 认证密钥（须与 frps 一致）
+    required: true
+    type: text
+    label:
+      en: Auth Token (must match frps)
+      es-es: Token de autenticacion (igual que frps)
+      ja: 認証トークン（frps と一致）
+      ms: Token Pengesahan (mesti sama dengan frps)
+      pt-br: Token de autenticacao (igual ao frps)
+      ru: Токен аутентификации (как в frps)
+      ko: 인증 토큰 (frps 와 동일해야 함)
+      zh-Hant: 驗證金鑰（須與 frps 一致）
+      zh: 认证密钥（须与 frps 一致）
+      tr: Kimlik Dogrulama Tokeni (frps ile ayni olmali)
+  - default: Asia/Shanghai
+    edit: true
+    envKey: TZ
+    labelEn: Timezone
+    labelZh: 时区
+    required: false
+    type: text
+    label:
+      en: Timezone
+      es-es: Zona horaria
+      ja: タイムゾーン
+      ms: Zon Waktu
+      pt-br: Fuso horario
+      ru: Часовой пояс
+      ko: 시간대
+      zh-Hant: 時區
+      zh: 时区
+      tr: Saat Dilimi

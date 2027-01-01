@@ -1,0 +1,35 @@
+# frpc — frp 客户端配置（frp 0.73.x，TOML 格式）
+#
+# 服务端地址、端口和密钥来自 1Panel 应用表单，frp 启动时会用容器环境变量渲染
+# 下面的 {{ .Envs.XXX }} 占位符；在表单里改完值重启容器即可生效。
+#
+# 隧道规则（[[proxies]]）需要你自己往文件末尾追加，见文件底部的示例。
+
+serverAddr = "{{ .Envs.FRPC_SERVER_ADDR }}"
+serverPort = {{ .Envs.FRPC_SERVER_PORT }}
+
+auth.token = "{{ .Envs.FRPC_TOKEN }}"
+
+# 连不上时先看日志级别
+log.level = "info"
+# log.to = "/etc/frp/frpc.log"
+# log.maxDays = 7
+
+# ---- 隧道示例：把宿主机 8080 端口的服务映射到 frps 的 8080 ----
+# 服务跑在 docker 宿主机上时用 host.docker.internal，跑在同网络的其它容器时用容器名。
+#
+# [[proxies]]
+# name = "web"
+# type = "tcp"
+# localIP = "host.docker.internal"
+# localPort = 8080
+# remotePort = 8080
+#
+# ---- 示例：用子域名暴露 HTTP 服务（frps 需配 subDomainHost + vhostHTTPPort）----
+#
+# [[proxies]]
+# name = "blog"
+# type = "http"
+# localIP = "host.docker.internal"
+# localPort = 80
+# customDomains = ["blog.frp.example.com"]

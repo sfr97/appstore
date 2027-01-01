@@ -1,0 +1,31 @@
+# frps — frp 服务端配置（frp 0.73.x，TOML 格式）
+#
+# 端口、Dashboard 账号和密钥都来自 1Panel 应用表单：frp 启动时会用容器环境变量
+# 渲染下面这些 {{ .Envs.XXX }} 占位符，所以表单里改完值只要重启容器即可生效，
+# 不需要再手改这个文件，也不会出现"映射端口和 bindPort 对不上"的问题。
+#
+# 想改成固定值也可以：直接把整行替换成普通写法，例如 bindPort = 7000。
+
+bindPort = {{ .Envs.FRPS_BIND_PORT }}
+
+# ---- Dashboard（Web 管理界面）----
+webServer.addr = "0.0.0.0"
+webServer.port = {{ .Envs.FRPS_DASHBOARD_PORT }}
+webServer.user = "{{ .Envs.FRPS_DASHBOARD_USER }}"
+webServer.password = "{{ .Envs.FRPS_DASHBOARD_PASS }}"
+
+# ---- 客户端连接密钥，必须与 frpc 的 auth.token 完全一致 ----
+auth.token = "{{ .Envs.FRPS_TOKEN }}"
+
+# ---- 常用可选项，去掉行首 # 即生效 ----
+# transport.tls.force = true          # 强制 TLS（服务端开了就不用再配证书，frp 自带自签）
+# transport.maxPoolCount = 5          # 预建连接数，降低首包延迟
+# transport.tcpMux = true             # 多路复用，默认开启
+# vhostHTTPPort = 8080                # HTTP 类型穿透的入口端口（需在 compose 里同样映射）
+# vhostHTTPSPort = 8443               # HTTPS 类型穿透的入口端口（需在 compose 里同样映射）
+# subDomainHost = "frp.example.com"   # 子域名穿透的根域名，需把 *.frp.example.com 解析到本机
+# maxPortsPerClient = 10              # 单个客户端最多申请的端口数
+# allowPorts = [{ start = 20000, end = 30000 }]   # 只允许 frpc 申请这段远程端口
+# log.to = "/etc/frp/frps.log"
+# log.level = "info"
+# log.maxDays = 7
